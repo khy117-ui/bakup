@@ -76,6 +76,23 @@ if ($dl !== '') {
     exit;
 }
 
+// ---------------------------------------------------------------- GitHub 백업 (app/gitbackup.php)
+require_once APP_DIR . '/gitbackup.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('act') === 'github_backup') {
+    csrf_check();
+    [$gok, $gmsg] = gitbackup_run((string)($_SESSION['admin_name'] ?? '관리자'));
+    log_action('시스템', 'CREATE', 'db_backups', null, 'GitHub DB 백업', null, $gmsg);
+    flash($gmsg);
+    redirect('?p=backup#github');
+}
+$gitCfg = gitbackup_cfg();
+$gitCheck = $gitCfg['on'] ? gitbackup_check() : [false, ''];
+$gitLogs = [];
+try {
+    $gitLogs = db()->query("SELECT file_name, size_bytes, tables_n, rows_n, seconds, status, message, trigger_by, created_at
+                              FROM db_backups WHERE nas_path LIKE 'github:%' ORDER BY id DESC LIMIT 10")->fetchAll();
+} catch (PDOException $e) {}
+
 // ---------------------------------------------------------------- 현재 상태
 $counts = [];
 foreach (['companies' => '거래처', 'company_contacts' => '업체 담당자',
@@ -269,6 +286,50 @@ $mb = static fn($b) => $b > 0 ? number_format($b / 1048576, 1) . ' MB' : '-';
   <div class="pager"><span>
     행 수는 <b>추정치</b>입니다 (InnoDB 통계). 정확한 건수는 위 표를 보세요.
   </span></div>
+  <?php endif; ?>
+</div>
+
+<div class="card" id="github">
+  <div class="ch">GitHub 백업 <span style="font-weight:400;color:var(--ink3);font-size:12px">— DB 전체를 gzip 으로 묶어 비공개 저장소에 하루 한 번 올립니다</span></div>
+  <?php if (!$gitCfg['on']): ?>
+    <div class="empty" style="text-align:left;line-height:1.7">
+      아직 설정되지 않았습니다. 서버(AI SPACE 콘솔)의 <b>환경변수</b>에 아래 값을 넣으면 켜집니다.<br>
+      <code>GP_BACKUP_GITHUB_REPO</code> = owner/repo (예 <code>khy117-ui/goodpost-erp-backup</code>, <b>반드시 비공개 저장소</b>)<br>
+      <code>GP_BACKUP_GITHUB_TOKEN</code> = Fine-grained personal access token (그 저장소만 · Contents: Read and write)<br>
+      <code>GP_BACKUP_GITHUB_BRANCH</code> = main (선택) · <code>GP_BACKUP_GITHUB_KEEP</code> = 30 (선택, 보관 개수)<br>
+      <span style="color:var(--ink3)">덤프에는 거래처 · 금액 · 비밀번호 해시가 들어 있어 공개 저장소에는 올리지 않습니다. 저장소가 공개면 백업이 거부됩니다.</span>
+    </div>
+  <?php else: ?>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <span><?= $gitCheck[0] ? '<span class="badge b-ok">연결됨</span>' : '<span class="badge b-err">확인 실패</span>' ?>
+        <span class="tnum" style="font-size:12px;margin-left:6px"><?= h($gitCheck[1]) ?></span></span>
+      <form method="post" style="margin-left:auto" onsubmit="this.querySelector('button').disabled=true">
+        <?= csrf_field() ?><input type="hidden" name="act" value="github_backup">
+        <button type="submit" class="btn pri"<?= $gitCheck[0] ? '' : ' disabled' ?>>지금 GitHub 로 백업</button>
+      </form>
+    </div>
+    <div style="font-size:12px;color:var(--ink3);margin-bottom:8px">
+      자동 백업은 ERP 화면이 열려 있을 때 5분 간격 자동 작업이 하루 한 번 실행합니다.
+      저장소의 <code>db/</code> 폴더에 날짜별 파일과 <code>latest.sql.gz</code> 가 쌓이며, 보관 개수(<?= (int)$gitCfg['keep'] ?>개)를 넘으면 오래된 것부터 지웁니다.
+    </div>
+    <?php if ($gitLogs): ?>
+    <table>
+      <thead><tr><th style="width:150px">시각</th><th>파일</th><th style="width:90px">크기</th>
+        <th style="width:60px">결과</th><th>내용</th><th style="width:70px">실행</th></tr></thead>
+      <tbody>
+      <?php foreach ($gitLogs as $g): ?>
+        <tr>
+          <td class="tnum" style="font-size:11.5px"><?= h($g['created_at']) ?></td>
+          <td class="tnum" style="font-size:11.5px"><?= h($g['file_name']) ?></td>
+          <td class="tnum" style="font-size:11.5px"><?= $mb((int)$g['size_bytes']) ?></td>
+          <td><?= $g['status'] === 'OK' ? '<span class="badge b-ok">OK</span>' : '<span class="badge b-err">' . h($g['status']) . '</span>' ?></td>
+          <td style="font-size:11.5px"><?= h($g['message']) ?></td>
+          <td style="font-size:11.5px"><?= h($g['trigger_by']) ?></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+    <?php else: ?><div class="empty">아직 GitHub 로 올린 백업이 없습니다.</div><?php endif; ?>
   <?php endif; ?>
 </div>
 

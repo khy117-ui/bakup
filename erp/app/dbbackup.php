@@ -185,7 +185,9 @@ function fs_dav_mkdirs_abs(string $absDir): bool
 function dbbackup_prune(PDO $pdo): void
 {
     $keep = max(3, (int)(db()->query("SELECT setting_val FROM app_settings WHERE setting_key = 'fs_backup_keep'")->fetchColumn() ?: 30));
-    $old = $pdo->query("SELECT id, file_name FROM db_backups WHERE status = 'OK' ORDER BY id DESC LIMIT 1000 OFFSET " . $keep)->fetchAll();
+    // GitHub 로 올린 백업(nas_path 가 github: 로 시작)은 gitbackup.php 가 따로 정리합니다
+    $old = $pdo->query("SELECT id, file_name FROM db_backups WHERE status = 'OK' AND (nas_path IS NULL OR nas_path NOT LIKE 'github:%')
+                        ORDER BY id DESC LIMIT 1000 OFFSET " . $keep)->fetchAll();
     foreach ($old as $o) {
         [$code] = fs_dav('DELETE', fs_dav_url('backup', (string)$o['file_name']), null, null, 20);
         if (in_array($code, [200, 204, 404], true)) {
@@ -199,8 +201,8 @@ function dbbackup_due(PDO $pdo): bool
 {
     dbbackup_ensure_table($pdo);
     if (!fs_cfg()['nas']) { return false; }
-    $ok = $pdo->query("SELECT MAX(created_at) FROM db_backups WHERE status = 'OK'")->fetchColumn();
-    $fail = $pdo->query("SELECT MAX(created_at) FROM db_backups WHERE status = 'FAIL'")->fetchColumn();
+    $ok = $pdo->query("SELECT MAX(created_at) FROM db_backups WHERE status = 'OK' AND (nas_path IS NULL OR nas_path NOT LIKE 'github:%')")->fetchColumn();
+    $fail = $pdo->query("SELECT MAX(created_at) FROM db_backups WHERE status = 'FAIL' AND (nas_path IS NULL OR nas_path NOT LIKE 'github:%')")->fetchColumn();
     if ($ok && strtotime((string)$ok) > time() - 23 * 3600) { return false; }
     if ($fail && strtotime((string)$fail) > time() - 3 * 3600) { return false; }
     return true;

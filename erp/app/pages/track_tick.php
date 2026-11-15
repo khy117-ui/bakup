@@ -37,6 +37,16 @@ if (empty($res['skipped'])) {
     } catch (Throwable $e) {
         error_log('파일 저장소 동기화 실패: ' . $e->getMessage());
     }
+    // 하루 한 번 DB 백업 → GitHub 비공개 저장소 (NAS 없이 환경변수만으로 — AI SPACE 같은 호스팅용)
+    try {
+        require_once APP_DIR . '/gitbackup.php';
+        if (gitbackup_due(db())) {
+            [$gok, $gmsg] = gitbackup_run('auto');
+            $res['git_backup'] = $gok ? 'ok' : 'fail';
+        }
+    } catch (Throwable $e) {
+        error_log('GitHub DB 백업 실패: ' . $e->getMessage());
+    }
 }
 // 같은 신호로 — 쇼핑몰 주문 자동 가져오기(1시간마다) · 하루 한 번 알림 (app/shop_biz.php)
 try {
