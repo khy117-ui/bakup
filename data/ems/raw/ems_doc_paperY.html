@@ -1,0 +1,2747 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
+<title>EMS-국가별 요금안내-EMS/프리미엄 요금표</title>
+<!--<link href="http://ems.epost.go.kr/postal/css/css2013/ems2013_common.css" rel="stylesheet" type="text/css" />
+<link href="http://ems.epost.go.kr/postal/css/css2013/ems2013_content.css" rel="stylesheet" type="text/css" />-->
+<script type="text/javascript" src="/postal/jscripts/n_common.js"></script>
+<script type="text/javascript" src="/postal/jscripts/common.js"></script>
+<script type="text/javascript" src="/np2assets/js/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="/np2assets/js/common.js"></script>
+<script type="text/javascript" src="/np2assets/js/jquery.easing.js"></script>
+<script type="text/javascript" src="/oz70/ozReport.js"></script>
+<link type="text/css" rel="stylesheet" href="/np2assets/css/sub.css" />
+<style type="text/css">
+    .fix_wrap{overflow-x:auto;}
+    .fix_wrap > .table_col{position:absolute;border-right:0 !important;margin:0;float:left;width:57px;}
+    .fix_wrap > .table_col thead tr th{padding:17px 0 !important;}
+    .fix_wrap > .table_col tbody tr td{border-right:1px solid #e0e0e0 !important;}
+
+    .tbl_wrap{float:left;margin-left:57px;}
+    .tbl_wrap .table_col{margin:0 !important;}
+    .tbl_wrap .table_col thead {border-left:0 !important;}
+    .tbl_wrap .table_col thead tr th:first-child{border-left:0 !important;}
+    .tbl_wrap .table_col tbody tr td{border-right:1px solid #e0e0e0;border-left:0 !important;}
+    #pdfCal img{width: 15px;padding-top: 2px;}
+</style>
+<script type="text/javascript">
+// <!--
+
+$(document).ready(function(){
+
+    $('#goAIReport').click(function(){
+        goAIReport();
+        return false;
+    });
+
+    $('#goOZReport').click(function(){
+        goOZReport();
+        return false;
+    });
+
+    $('#paperY').click(function(){
+        reload_query('Y');
+        return false;
+    });
+
+    $('#paperN').click(function(){
+        reload_query('N');
+        return false;
+    });
+
+    $('#viewMoreInfo_1area').click(function(){
+        viewMoreInfo('1', '31');
+        return false;
+    });
+
+    $('#viewMoreInfo_2area').click(function(){
+        viewMoreInfo('2', '31');
+        return false;
+    });
+
+    $('#viewMoreInfo_3area').click(function(){
+        viewMoreInfo('3', '31');
+        return false;
+    });
+
+    $('#viewMoreInfo_4area').click(function(){
+        viewMoreInfo('4', '31');
+        return false;
+    });
+
+    // class="bg_image_no"
+    $('table.table_col tr th:last').addClass('bg_image_no');
+
+    $('#popCal').click(function(){
+        window.open("/comm/search/cmsc01004.jsp?MailDivCd=31", "", "left=0,top=0,toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,width=560,height=650");
+    });
+});
+
+    function MM_openBrWindow(theURL,winName,features) { //v2.0
+        window.open(theURL,winName,features);
+    }
+
+    function reload_query(v) {
+        var e = document.getElementById("paper"+ v);
+        e.click();
+
+        var frm = document.getElementById("fare");
+        frm.submit();
+    }
+
+    function MM_preloadImages() { //v3.0
+      var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+        var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+        if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+    }
+
+     function goAIReport(){   //AIREPORT 화면 호출
+       var paper = "Y";
+
+       if(!confirm("EMS요금표 인쇄를 하시겠습니까?")){
+          return;
+       }
+        if(document.getElementById("paperN").checked){
+            paper = "N";
+        }
+
+        var rMode="&reportMode=HTML";
+        var rParams="&reportParams=zoom_rate:100";
+
+        var temp = "http://"+location.host+"/front.EmsPrtAiViewPriceList01.postal?paper="+ paper + rMode + rParams;
+
+        window.open(temp,'','width=1000,height=800');
+    }
+    function viewMoreInfo(prcapplyareacd,frnmaildivcd){
+        var prcapplyareacd = prcapplyareacd;
+        var frnmaildivcd = frnmaildivcd;
+
+        window.open("front.EmsApplyGetDeliveryNationList.postal?prcapplyareacd="+prcapplyareacd+"&frnmaildivcd="+frnmaildivcd, "", "left="+(screen.width-215)/2+",top="+(screen.height-115)/2+",toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,width=317,height=440");
+    }
+
+    function goOZReport(){   //OZREPORT 화면 호출
+        var paper = "Y";
+        var paperGB = "(서류)";
+
+        if(document.getElementById("paperN").checked){
+            paper = "N";
+            paperGB = "(비서류)";
+        }
+
+        if(!confirm("EMS"+paperGB+" 요금표 인쇄를 하시겠습니까?")){
+            return;
+        }
+
+        var rMode="&reportMode=HTML";
+        var rParams="&reportParams=zoom_rate:100";
+
+        var ozUrl = "/postal/front/ems/label/pafao03b02.ozr";
+
+        var voReportParm = {};
+        $.ajax({
+             url: "/front.EmsDeliveryDeliveryOz02.postal",
+             dataType: "text",
+             data: {
+                 'paper':paper
+             },
+             type: "post",
+             async: false,
+             success: function(data){
+                 voReportParm = JSON.parse(data);
+             },
+             error: function(e){
+             }
+         });
+         var poFormParam = {
+              TITLE : "테스트"                        // 파일저장시 기본파일명으로 사용
+            , jsondata : JSON.stringify(voReportParm)    // json Data
+            , FORM_TYPE : ReportType.HTML            // option(리포트뷰어 선택)ReportType.HTML|ReportType.MNG|ReportType.EXE
+            , print_close : "true"
+            , viewmode : "fittowidth"
+            , autoadjustmargin : false
+            , addmargintop : 0
+        , printmode : "popup"
+        };
+
+           var ozInitValue = makeOzParam(ozUrl, poFormParam);
+
+           var data = {
+            url: ozUrl
+               ,ozInitValue : ozInitValue
+           }
+
+          fncOpenOzReport(data);
+
+    }
+    //콜백 함수 재정의
+    ozCallBackFunc = function() {
+    }
+    //20240711 오즈레포트 출력 추가 END
+//-->
+</script>
+</head>
+
+
+<body>
+
+
+
+<!-- 스킵네비게이션 시작 -->
+<ul id="skipnavi">
+    <li><a href="#top_layout">주 메뉴바로가기</a></li>
+    <li><a href="#sbody_layout">본문 내용바로가기</a></li>
+    <li><a href="#bottom_layout">하단 내용바로가기</a></li>
+</ul>
+<!-- 스킵네비게이션 끝 -->
+<!-- 탑레이아웃 시작 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style type="text/css">
+	#title_layout{ width:100%; height:40px; background-image:url(/np2assets/images/inc/pop_title_bg.gif); background-position:0px 0px; background-repeat:repeat; padding:0px; margin:0px;}
+	#title_layout h3{ background-image:url(/np2assets/images/inc/pop_h3_dott.gif); background-position:left center; background-repeat:no-repeat; font-size:16px; font-weight:bold; color:#FFF; line-height:40px; padding:0px 0px 0px 17px; margin:0px 0px 0px 20px; float:left;}
+	#title_layout p{ width:40px; height:40px; background-color:#dd2d39; padding:0px; margin:0px; float:right;}
+	#title_layout p a.btn_close{ background-image:url(/np2assets/images/inc/pop_btn_close.gif); background-position:center center; background-repeat:no-repeat; display:block; text-indent:-100000px; line-height:40px; padding:0px; margin:0px;}
+
+	#popWrap{display:none;top:30%;width:500px;position:fixed;z-index:999999999999;background:#fff;}
+	#popWrap .popContent{padding:30px;padding-bottom:10px;font-size:13px !important}
+	#bgWrap{display:none;position:absolute;top:0;left:0;width:100%;z-index:9999;background:#000;}
+	.btnSet{padding-bottom:15px;}
+	.btnSetdone{padding-bottom:15px;}
+	.btnParcelSet{padding-bottom:15px;}
+</style>
+
+<script type="text/javascript">
+function PopupClose(){
+	$("#popWrap").hide();
+	$("#bgWrap").hide();
+}
+
+//마우스로 div을 끌어서 움직이는 소스
+
+var img_L = 0;
+var img_T = 0;
+var targetObj;
+
+function getLeft(o){
+	return parseInt(o.style.left.replace('px',''));
+}
+
+function getTop(o){
+	return parseInt(o.style.top.replace('px',''));
+}
+
+//이미지 움직이기
+function moveDrag(e){
+	var e_obj = window.event? window.event : e;
+	var dmvx = parseInt(e_obj.clientX + img_L);
+	var dmvy = parseInt(e_obj.clientY + img_T);
+	targetObj.style.left = dmvx + "px";
+	targetObj.style.top = dmvy + "px";
+	return false;
+}
+
+//드래그 시작
+function startDrag(e, obj){
+	targetObj = obj;
+	var e_obj = window.event? window.event : e;
+	img_L = getLeft(obj) - e_obj.clientX;
+	img_T = getTop(obj) - e_obj.clientY;
+
+	document.onmousemove = moveDrag;
+	document.onmouseup = stopDrag;
+	if(e_obj.preventDefault)e_obj.preventDefault();
+}
+
+//드래그 멈추기
+function stopDrag(){
+	document.onmousemove = null;
+	document.onmouseup = null;
+}
+
+</script>
+	<div id="popWrap" onmousedown="startDrag(event, this)">
+		<div id="title_layout">
+			<h3>알림</h3>
+			<p><a class="btn_close" id ="close" href="javascript:void(0);" title="닫기">닫기</a></p>
+		</div>
+		<div class="popContent" ></div>
+		<p class="t_a_c m_b_0 btnSet">
+			<a class="btn_m bg_red" id="continue" href="javascript:void(0);" title="확인">확인</a>
+			<a class="btn_m gray" id="modify" href="javascript:void(0);" title="취소">취소</a>
+		</p>
+		
+		<p class="t_a_c m_b_0 btnSetdone">
+			<a class="btn_m gray" id="done" href="javascript:void(0);" title="확인">확인</a>
+		</p>
+
+		<p class="t_a_c m_b_0 btnParcelSet" style="display:none;">
+			<a class="btn_m bg_red" id="yesChoice" href="javascript:void(0);" title="예">예</a>
+			<a class="btn_m gray" id="noChoice" href="javascript:void(0);" title="아니오">아니오</a>
+		</p>
+	</div>
+	<div id="bgWrap">&nbsp;</div>
+
+
+
+
+<form name="frmpeautoup" id="frmpeautoup" method="post" target="ifCkReset">
+	<input type="hidden"  name="userId" id="userId" value="" />
+</form>
+<form name="frmepautolgt" id="frmepautolgt" method="post" action="https://www.epost.go.kr/usr/login/MemLogout.jsp">
+<input type="hidden"  name="logout_s_url" id="logout_s_url" value="/usr/login/cafzc008k01.jsp?epautolg=Y&amp;s_url=http://ems.epost.go.kr" />
+<input type="hidden"  name="from" id="from" value="epautolg" />
+<script type="text/javascript" src="https://www.epost.go.kr//jscripts/comm/MemAutoLogout.js" ></script>
+<script type="text/javascript">
+//<![CDATA[
+   if(typeof jQuery == 'undefined'){
+
+     document.write('   <script type=\"text/javascript\" src=\"https://www.epost.go.kr//jscripts/comm/jquery-1.9.1.min.js\" ><\/script>  ');
+
+   }
+//]]>
+</script>
+<script type="text/javascript">
+//<![CDATA[
+
+$(document).ready(function(){
+       $("#yesChoice").click(function() {
+    	   PopupClose();
+    	   trueorfalse = false;
+    	   init_epautolgParcel();
+ 		});
+
+       $("#noChoice").click(function() {
+    	   //trueorfalse = true;
+    	   PopupClose();
+ 		});
+ });
+
+
+
+	init_epautolg();
+
+
+
+function init_epautolg(){
+	//자동 로그아웃 사용여부 설정 값 확인
+	if('Y' == 'Y'){
+		//쿠키 Validation 체크
+	    if('true'=='false'){
+	        autoLogOut();
+	    }else if('false' =='true' && 'true'=='true'){
+
+	    	//쿠키 저장시각 값을 현재 시각으로 리셋
+	    	setCookie("ckstm", '1796281537927');
+
+	    	//화면 정지 시간 count down
+	        countLimitTime();
+	    }
+	}
+}
+
+function init_epautolgParcel(){
+    //자동 로그아웃 사용여부 설정 값 확인
+    if('Y' == 'Y'){
+        //쿠키 Validation 체크
+        if('true'=='false'){ //쿠키가 이상하면 바로 로그아웃!
+        	autoLogOutCompulsion();
+        }else if('false' =='true' && 'true'=='true'){ //무조건 들어오지 위에 안들어가면 로그인상태에서는.
+        	//애를 펑션으로 빼가지고 settimeout을 걸어주면 되지 않나?
+            //쿠키 저장시각 값을 현재 시각으로 리셋
+//          setCookie("ckstm", '1796281537927');
+
+          //화면 정지 시간 count down
+//          countLimitTimeParcel();
+      	  
+  	 		$.ajax({
+  	 	        url : 'comm.RetrieveCurrentTime.postal',
+  	 	        data : {},
+  	 			type : 'POST',
+  	 			//dataType : 'xml',
+  	 			async: false,
+  	 	        success:function(data){
+  	 	        	var now_time = $(data).find("now_time").text();
+  	 	        	
+  	 	        	setCookie("ckstm", now_time);
+  	 	        	
+  	 	        	countLimitTimeParcel();
+                
+  	 	        },
+  	 	        error:function(e){
+  	 	            alert('처리중 에러가 발생했습니다. 다시 시도 바랍니다.');
+  	 	    	}
+  	 		});
+        }
+    }
+}
+
+//자동 로그아웃 처리
+function autoLogOutCompulsion(){
+  //alert("회원님의 개인정보 보호를 위해 최종 사용 후 1시간 동안 서비스 이용이 없어 자동으로 접속을 종료하였습니다 . 다시 로그인하시기 바랍니다.");
+
+/*
+//	WWW 의 MemLogout.jsp 에서 상태 N 변경 처리하므로 이 호출은 없앰
+  updateMemLoginStatusLogout('','https://www.epost.go.kr/');
+*/
+	callAutoLogOut();
+
+}
+
+
+var funcCallLogout = function(){
+	if(trueorfalse){
+		/*
+		//	WWW 의 MemLogout.jsp 에서 상태 N 변경 처리하므로 이 호출은 없앰
+		  updateMemLoginStatusLogout('','https://www.epost.go.kr/');
+		*/
+			callAutoLogOut();
+	}
+}
+
+var trueorfalse = true;
+
+
+
+//자동 로그아웃 처리
+function autoLogOutParcel(){
+    setTimeout("funcCallLogout()", 1000*10*60); //로그아웃 처리 타이머 시작 초
+
+    var bg = $('#bgWrap');
+	var popup = $('#popWrap');
+	popup.width("600px");
+	popup.height("150px");
+	var btnSet = $('.btnSet');
+	var btnSetdone = $('.btnSetdone');
+	var btnParcelSet = $('.btnParcelSet');
+	var popContent = $('.popContent');
+	var pouupX = $("#popWrap").width()/2;
+	var pouupY = $("#popWrap").height()/2;
+
+	var title_layout = $('#title_layout');
+	var btn_close = $('#close');
+
+	btnSet.hide();
+	btnSetdone.hide();
+	btnParcelSet.show();
+	trueorfalse = true;
+	var msg = "로그인 후 시간이 경과되어 10분 뒤에 로그아웃됩니다. 연장하시겠습니까?";
+
+	popContent.html(msg);
+
+	bg.css({
+		'width':$(document).outerWidth() + "px",
+		'height':$(document).outerHeight() + "px",
+		'min-height':$(document).outerHeight()+ "px"
+	}).fadeOut(0).fadeTo(500, 0.7);// 화면을 가리는 레이어 보여주기
+	//팝업레이어 보이게
+	popup.css({
+		'position' : "fixed",
+		'left': $(window).width()/2-pouupX,
+		'top': $(window).height()/2-pouupY,
+
+	}).addClass('show').animate({ top:'-=-770px'}, 1).fadeIn(300).animate({ top:'-=+770'}, 1);
+
+	title_layout.css({
+		'background-image' : "url(/np2assets/images/inc/pop_title_bg2.gif)"
+	})
+	btn_close.css({
+		'background-color' : "rgba(0, 128, 255, 1)"
+	})
+
+	/* if(confirm("로그인 후 시간이 경과되어 10분 뒤에 로그아웃됩니다. 연장하시겠습니까?")){
+		init_epautolgParcel();
+	}else{
+		funcCallLogout();
+	} */
+}
+
+function autoLogOut(){
+	  //alert("회원님의 개인정보 보호를 위해 최종 사용 1시간 동안 서비스 이용이 없어 자동으로 접속을 종료하였습니다 . 다시 로그인하시기 바랍니다.");
+	/*
+//		WWW 의 MemLogout.jsp 에서 상태 N 변경 처리하므로 이 호출은 없앰
+	  updateMemLoginStatusLogout('','https://www.epost.go.kr/');
+	*/
+		callAutoLogOut();
+}
+
+var nonNStat = 'N';
+function callAutoLogOut(){
+	 document.getElementById("frmepautolgt").action = "https://www.epost.go.kr/usr/login/MemLogout.jsp?nonNStat="+nonNStat;
+  document.getElementById("frmepautolgt").target = "_top";
+  document.getElementById("frmepautolgt").submit();
+}
+
+//화면 정지 시간 count down
+function countLimitTime(){
+    if('false' == 'true'){
+    	// (단위:초) 5*1000 = 5초,
+        setTimeout("autoLogOut()", 1000*'3600');
+        if("false"== 'true'){
+        	setTimeout("resetCookie()", 1000*'1800');
+        }
+
+    }
+}
+
+function countLimitTimeParcel(){
+    if('false' == 'true'){
+        // (단위:초) 5*1000 = 5초,
+        setTimeout("autoLogOutParcel()", 1000*50*60); //선택 팝업 실행 타이머 시작 초
+
+        if("false"== 'true'){
+        	setTimeout("resetCookie()", 1000*'1800');
+        }
+
+    }
+}
+
+function setCookie( name, value ) {
+    document.cookie = name + '=' + escape(value) + ';path=/;domain=epost.go.kr' ;
+}
+
+function dupLoginCheck(dup_accessip,dup_accesstime,dup_loginstatus){
+	if('false' =='true' && '' == 'Y'){
+	          if(dup_loginstatus == 'Y'){
+	              if('34.136.187.164' != dup_accessip){
+	                  alert("동일 아이디, 동시 접속으로 로그아웃 되었습니다. \n\no 최종 접속 시간: "+ dup_accesstime + "\n\no 최종 접속 IP: " +dup_accessip );
+	                  document.getElementById("frmepautolgt").from.value="";
+	                  nonNStat = 'Y';
+	                  callAutoLogOut();
+	              }
+	          }else {
+	        	  //쿠키에 회원아이디(epcki)가 있으면, 로그인 상태로 업데이트 처리
+	        	  if('' != ''){
+	        		  updateMemLoginStatusLogin('https://www.epost.go.kr/');
+	        	  }
+	          }
+	}
+}
+
+window.onunload=function() {
+  if(nonNStat=='N'){
+
+    	updateMemLoginStatusLogout('','https://www.epost.go.kr/');
+
+  }
+}
+// 일부 페이지에서 onunload가 호출되지 않는경우를 위해서
+window.onbeforeunload=function() {
+		if(event.clientY <0) {
+    		updateMemLoginStatusLogout('','https://www.epost.go.kr/');
+    	}
+}
+
+function resetCookie() {
+	document.getElementById("ckReset").submit();
+}
+//]]>
+</script>
+</form>
+<form name="ckReset" id="ckReset" action="https://www.epost.go.kr//usr/login/ReSetCookieTime.jsp" target="ifCkReset" method="post"></form>
+<iframe name="ifCkReset" title="예외페이지 쿠키리셋 프레임" width="0" height="0" style="display:none;"></iframe>
+
+
+
+
+
+<style>
+	#top_layout .new_top .topMenu .utile li.n3 > ul{ width:180px; background-color:#FFF; padding:0px; margin:0px 0px 0px -85px; border:1px solid #ee2e24; position:absolute; top:-9999px; left:50%; z-index:99999;}
+	</style>
+<script type="text/javascript" src="/np2assets/js/navi_focus.js"></script>
+<script type="text/javascript" src="/np2assets/js/slide/jquery.flexslider.js"></script>
+<script type="text/JavaScript" src="https://www.epost.go.kr/jscripts/comm/logininfoURL.js"></script>
+<script type="text/javascript" src="http://service.epost.go.kr/postal/jscripts/comm/checkBrowser.js"></script>
+<script type="text/javascript" src="http://service.epost.go.kr//postal/jscripts/netfunnel.js"></script>
+<script type="text/javascript" src="http://service.epost.go.kr//postal/jscripts/NetFunnell_skin.js"></script>
+<script type="text/javascript" src="https://www.epost.go.kr/jscripts/comm/pageRedirect.js?v1796281537927=1796281537927"></script>
+<script type="text/javascript">
+//<[!CDATA[
+var headTitle="";
+
+$(document).ready(function(){
+	    
+		$('.tnb_bnr').flexslider({
+			animation: "slide",
+			animationLoop: true,
+			pausePlay : false,
+			direction : "vertical",
+			slideshow : true,
+			slideshowSpeed : 3370,
+			prevText : "상단 탑배너 이전",
+			nextText : "상단 탑배너 다음",
+			linkText : "상단 탑배너"
+		});
+		
+
+	//로그인,로그아웃  surl 세팅
+    
+	    if($('.lnb > h2').text() == "우편"){
+			document.getElementById("loginSURL").href = "https://www.epost.go.kr/usr/login/cafzc008k01.jsp?s_url=http://service.epost.go.kr/";
+		}else if($('.lnb > h2').text() =="우표·엽서·카드"){
+			document.getElementById("loginSURL").href = "https://www.epost.go.kr/usr/login/cafzc008k01.jsp?s_url=http://service.epost.go.kr/comm.RetrieveStampSrvcMain.postal";
+		}else{
+			document.getElementById("loginSURL").href = "https://www.epost.go.kr/usr/login/cafzc008k01.jsp?s_url=" + location.protocol+"\/\/"+location.host;
+		}
+	
+
+	//각 페이지 네비게이션 링크 셋 함수 호출
+	//setTimeout(fn_location,1000);
+    setTimeout(function(){
+    	fn_location();
+    	if("" != headTitle){
+			document.title = headTitle;
+    	}
+      },100);
+	//통합검색 버튼
+	$('#btnTotalSearch').click(function(){
+		return goSearch();
+	});
+});
+
+//각 페이지 상단 로케이션 링크 세팅
+var fn_location = function(){
+	if(location.protocol=="http:"){
+		var Home_l = '<a href="http://www.epost.go.kr/">HOME</a>';
+    	var Service_l = '<a href="http://service.epost.go.kr/">HOME</a>';
+    	var Parcel_l = '<a href="http://parcel.epost.go.kr/">HOME</a>';
+    	var Ems_l = '<a href="http://ems.epost.go.kr/">HOME</a>';
+	}else{
+    	var Home_l = '<a href="https://www.epost.go.kr/">HOME</a>';
+    	var Service_l = '<a href="https://service.epost.go.kr/">HOME</a>';
+    	var Parcel_l = '<a href="https://parcel.epost.go.kr/">HOME</a>';
+    	var Ems_l = '<a href="https://ems.epost.go.kr/">HOME</a>';
+	}
+
+	$('.page_title .location > li').each(function(idx){
+		var after = '<span style="width: 22px; height: 15px; text-align: center; position: absolute; padding-top: 4px;" >'
+			after += '<img src="../../../np2assets/images/inc/icon_location_next.gif" alt="하위메뉴"/>';
+			after += '</span>';
+		if(idx==0){//HOME 위치 세팅
+			$(this).text('');
+			$(this).append(Home_l);
+			$(this).append(after);
+		}else if(idx==1){// 서브메뉴 1
+			var label = $(this).text();
+			headTitle=label;
+
+			$(this).text('');
+			var SubMenu1 = '<a href="' + $('a[id="Submenu"]').attr('href') + '">' + label + '</a>';
+			$(this).append(SubMenu1);
+			$(this).append(after);
+		}else if(idx==2){// 서브메뉴2 - 레프트 메뉴 셀렉터에서 링크 가져옴
+			var label = $(this).text();
+			headTitle=headTitle + ">" + label;
+
+			if((''+$('li[class="current"] > a').attr('href')) != 'undefined'){
+				$(this).text('');
+				if((''+$('li[class="current"] > a').attr('href')) == '#'){
+					var SubMenu2 = '<a href="' + $('li[class="current"] > ul > .first > a').attr('href') + '">' + label + '</a>';
+					$(this).append(SubMenu2);
+					$(this).append(after);
+				} else {
+					var SubMenu2 = '<a href="' + $('li[class="current"] > a').attr('href') + '">' + label + '</a>';
+					$(this).append(SubMenu2);
+					$(this).append(after);
+				}
+			}
+		}else if(idx==3){// 서브메뉴3 - 레프트 메뉴 셀렉터에서 링크 가져옴
+				var label = $(this).text();
+				headTitle=headTitle + ">" + label;
+
+			if((''+$('li[class="current"] > ul > .on > a').attr('href')) != 'undefined'){
+				$(this).text('');
+				var SubMenu3 = '<a href="' + $('li[class="current"] > ul > .on > a').attr('href') + '">' + label + '</a>';
+				$(this).append(SubMenu3);
+			}
+		};
+	});
+}
+
+function goSearch(){
+	var frm = document.getElementById('searchform');
+
+	if (frm.query.value == ''){
+		alert("검색어를 입력해주세요.");
+		$("#query").focus();
+   		return false;
+	}else{
+		frm.action = "http://www.epost.go.kr/search/total/total.jsp?queryVal="+frm.query.value;
+		frm.submit();
+	}
+}
+
+/**메인화면 링크 모음**/
+function goNewLink(no,url) {
+    if(no=="1") {  //우편번호검색
+		window.open(url,"postnum","scrollbar=no,resizable=no,toolbar=no,width=590,height=670,left=20,top=29,status=no");
+    } else if(no=="2") { //우체국전화번호 검색
+		window.open(url, "sysNoticePop", "toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=no,width=670,height=600,top=30,left=20");
+    } else if(no=="3") { //국내/국제우편요금안내
+		window.open(url,"delivery_cost","toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=yes,width=540,height=640,top=30,left=555");
+    } else if(no=="4") { //영문 ems 행방조회
+		window.open(url,"EMS","toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=770,height=685");
+    } else if(no=="5") {  //새주소우편번호검색
+		window.open(url,"newaddrsch","scrollbar=no,resizable=no,toolbar=no,width=590,height=653,left=20,top=29,status=no");
+    } else if(no=="6") {  //보이스피싱 피해예방 안내
+		window.open(url,'pishing','toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,top=50,left=50,width=530,height=570');
+    } else if(no=="7") {  //우표문화누리
+		window.open(url,'kstamppop1','toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=no,width=1000,height=650');
+    } else if(no=="8") { //Window XP 서비스팩2 설치고객에 대한 안내
+		window.open(url,'xpsp2intro','toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,top=50,left=50,width=635,height=650');
+    } else if(no=="9") { //비스타 사용자 안내
+		window.open(url,'vistaintro','toolbar=no, width=500, height=530, location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,top=50,left=200');
+    } else if(no=="10") { //경찰청 미아찾기
+		window.open(url,'lostchildpop','toolbar=no, width=680,height=625, location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=no,top=50,left=200');
+    } else if(no=="11") { //당일특급가능지역
+		window.open(url,"deliveryready","scrollbar=no,resizable=no,toolbar=no,width=590,height=600,left=555,top=29,status=no");
+    } else if(no=="12") { //주소록관리
+		window.open(url, "addrBookPopup","toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,width=895,height=700,top=0,left=0");
+    } else if(no=="13") { //올바른 우편물 주소 표기방법
+    	window.open(url,"AddrGuide","scrollbar=no,resizable=no,toolbar=no,width=605,height=400,left=555,top=29,status=no");
+    }else if(no =="14") { //우체국 이용안내
+    	window.open(url,"usefulGuide","scrollbar=no,resizable=no,toolbar=no,width=1000,height=530,left=20,top=29,status=no");
+    }else if(no =="15"){ //EMS/EMS프리미업 발송조건
+    	window.open(url,'','status=no, width=800,height=670,scrollbars=yes,left=150,top=150');
+    }else if(no =="16"){ //K-Packet 발송조건
+    	window.open(url,'','status=no, width=800,height=670,scrollbars=yes,left=150,top=150');
+    }else if(no =="17"){ //국제소포/통상 발송조건
+    	window.open(url,'','status=no, width=800,height=670,scrollbars=yes,left=150,top=150');
+    }
+    return false;
+}
+
+function custPart(gourl){
+    if('false' == 'false'){
+        alert("로그인 후 이용가능 합니다.");
+    }else{
+        top.location.href = gourl;
+    }
+    return false;
+}
+
+function alertNewYearCardMsg(){
+    var tmpMsgtemp = "연하카드 판매 기간이 아닙니다.";
+    alert(tmpMsgtemp);
+}
+
+function goCostLink(){
+	window.open("https://service.epost.go.kr/comm/search/cmsc01001.jsp","delivery_cost","toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=yes,width=560,height=640,top=30,left=555");
+}
+
+function tmpRecevSum() {
+	var nowYmd = '20261203';
+	if (nowYmd >= "20180601"){
+		var w = window.open("/postal/comm/include/customer_view.jsp", "popupSetting", "directories=no,toolbar=no,scrollbars=yes,left="+300+",top="+350+",width="+600+",height="+200);
+		return false;
+	}else{
+		var w = window.open("/postal/comm/include/customer_view1.jsp", "popupSetting", "directories=no,toolbar=no,scrollbars=yes,left="+300+",top="+350+",width="+600+",height="+200);
+		return false;
+	}
+}
+	function urlopenafter() {
+		window.location.replace("http://service.epost.go.kr//front.commonpostplus.RetrieveAcceptIntroPlus.postal");
+		return false;
+
+}
+	function urlopenbefore() {
+	 	var loginId = '';
+		if (loginId == ""){
+        	alert("회원전용서비스 입니다. 로그인하신후 이용하시기 바랍니다.");
+        	objForm = document.getElementById("customerRelForm");
+            objForm.action = LOGINURL;
+            objForm.submit();
+            return false;
+		}
+		window.location.replace("http://ekpls.epost.go.kr/xpost_custPart.jsp");
+		return false;
+}
+	function urlopenlist() {
+		var loginId = '';
+		if (loginId == ""){
+			 var f = document.getElementById("customerRelForm");
+	         f.s_url.value = "http://service.epost.go.kr/front.commonpostplus.RetrieveMyBefRecevList.postal";
+	         f.login.value = "service";
+	         f.action = LOGINURL;
+	         f.submit();
+	         return false;
+}else{
+			objForm = document.getElementById("customerRelForm");
+	    	objForm.action = "http://service.epost.go.kr/front.commonpostplus.RetrieveMyBefRecevList.postal";
+	        objForm.submit();
+	        return false;
+}
+}
+
+	function goJoin() {
+		NetFunnel_Action({action_id:'epost_2',skin_id:'skin3'}, {
+			success:function(ev, ret){
+				location.href = "http://www.epost.go.kr/usr/member/cafzb000k01.jsp";
+			},
+			block:function(ev, ret){
+				alert("잠시 이용 중단되었습니다.");
+				return false;
+			},
+			error:function(ev, ret){
+				//alert("잠시 후 다시 시도해 주세요.");
+				//return false;
+				 if(ret.code == '513'){
+			          alert("잠시 후 다시 시도해 주세요.");
+			          return false;
+			     }else{
+			    	 location.href = "http://www.epost.go.kr/usr/member/cafzb000k01.jsp";
+			     }
+			}
+		});
+	}
+	function goStamp() {
+		NetFunnel_Action({action_id:'cel_epost_1',skin_id:'skin5'}, {
+			success:function(ev, ret){
+				location.href = "http://service.epost.go.kr/front.RetrieveStampCommSellInfoNew.postal";
+			},
+			block:function(ev, ret){
+				alert("잠시 이용 중단되었습니다.");
+				return false;
+			},
+			error:function(ev, ret){
+				//alert("잠시 후 다시 시도해 주세요.");
+				//return false;
+				 if(ret.code == '513'){
+			          alert("잠시 후다시 시도해 주세요.");
+			          return false;
+			     }else{
+			    	 location.href = "http://service.epost.go.kr/front.RetrieveStampCommSellInfoNew.postal";
+			     }
+			}
+		});
+	}
+
+	$(function(){
+		$('#top_layout .menu h2 a').each(function(){
+			if($(this).attr('href') == window.location.href){
+				$(this).addClass('onusing');
+			}
+		});
+
+	});
+
+	function itdaPt() {
+		var loginId = "";
+		 $.ajax({
+				url: "https://www.epost.go.kr/main.retrieveItdaPtSelect.comm",
+				dataType: "xml",
+				type: "post",
+				data : {"loginId" : loginId},
+				crossDomain: true,
+				async: false,
+				success: function(data){
+					var rspnsCd = $(data).find("rspnsCd").text();
+					if(rspnsCd == "00") {
+						var avalPt = $(data).find("avalPt").text();
+						avalPt = avalPt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+						$('#integ_point').empty();
+						$('#integ_point2').empty();
+						if(avalPt != "" ) {
+							$('#integ_point').append((avalPt).toLocaleString());
+							$('#integ_point2').append((avalPt).toLocaleString());
+						}else {
+							$('#integ_point').append(("0"));
+						}
+
+					}else {
+						alert("잇다머니 조회에 실패했습니다."
+			                    + "\n잠시 후 다시 시도해주십시오."
+			                    + "\n\n서비스에 불편을 드려 죄송합니다.")
+					}
+
+
+				},
+				error: function(e){
+				}
+			});
+	}
+
+	function purseAmount() {
+		var loginId = "";
+		$.ajax({
+			url: "https://www.epost.go.kr/main.retrieveMainPurseAmount.comm",
+			dataType: "xml",
+			type: "post",
+			data : {"loginId" : loginId},
+			async: false,
+			success: function(data){
+				var purseAmt = ($(data).find("purseAmt").text());
+				var purseYn = ($(data).find("purseYn").text());
+				purseAmt = purseAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+					$('#purseAmount').empty();
+					$('#purseAmount').append((purseAmt).toLocaleString());
+			},
+			error: function(e){
+				alert("전자지갑 조회에 실패했습니다.");
+			}
+		});
+	}
+
+
+//]]>
+</script>
+
+
+<style type="text/css">
+	#payment_title_layout{ width:100%; height:40px; background-image:url(../../np2assets/images/inc/pop_title_bg.gif); background-position:0px 0px; background-repeat:repeat; padding:0px; margin:0px;}
+	#payment_title_layout h3{ background-image:url(../../np2assets/images/inc/pop_h3_dott.gif); background-position:left center; background-repeat:no-repeat; font-size:16px; font-weight:bold; color:#FFF; line-height:40px; padding:0px 0px 0px 17px; margin:0px 0px 0px 20px; float:left;}
+	#payment_title_layout p{ width:40px; height:40px; background-color:#dd2d39; padding:0px; margin:0px; float:right;}
+	#paymentPopWrap{display:none;top:30%;width:500px;position:fixed;z-index:999999999999;background:#fff;}
+	#paymentPopWrap .paymentPopContent{padding:30px;padding-bottom:20px;font-size:15px !important}
+	#paymentBgWrap{display:none;position:absolute;top:0;left:0;width:100%;z-index:9999;background:#000;}
+	.btnSetdone{padding-bottom:15px;}
+</style>
+	<div id="paymentPopWrap">
+		<div id="payment_title_layout">
+			<h3>알림</h3>
+		</div>
+		<div class="paymentPopContent" ></div>
+		<p class="t_a_c m_b_0 btnSetdone" id="payContinue">
+			<a class="btn_b buy" id="continuepayment" href="javascript:void(0);" title="다른결제 수단 선택하기">다른 결제수단 선택</a>
+		</p>
+	</div>
+	<div id="paymentBgWrap">&nbsp;</div>
+<script type="text/javascript" >
+//<![CDATA[      	
+
+var paymentBg = $('#paymentBgWrap');
+var paymentPopup = $('#paymentPopWrap');
+var paymentPopContent = $('.paymentPopContent');
+var mnaviLayout = $('#gnb_navi');
+var paymentYn = 'N';
+
+function paymentLayerPopup(status){
+	var pouupX = $("#paymentPopWrap").width()/2;
+	var pouupY = $("#paymentPopWrap").height()/2;
+		paymentBg.css({
+			'width':'100%',
+			'height':$('body').outerHeight() + "px",
+			'min-height':$(document).outerHeight()+ "px"
+		}).fadeOut(0).fadeTo(500, 0.7);// 화면을 가리는 레이어 보여주기
+		
+	//팝업레이어 보이게
+		paymentPopup.css({
+			'left': $(window).width()/2-pouupX,
+			'top': $(window).height()/2-pouupY
+		}).fadeIn(500);
+	if(status=='1'){
+		paymentPopContent.html("<font style='font-weight:bolder;'>다른 결제수단을 선택하시려면 아래버튼을 클릭해 주세요.</font><br/>");
+		$("#payContinue").show();
+			paymentYn='1';
+	}else if(status=='2'){
+		paymentPopContent.html("<font style='font-weight:bolder;'>결제 진행중 입니다. 잠시만 기다려주세요.</font><br/>");
+		$("#payContinue").hide();
+		paymentYn='2';
+	}
+
+}
+ 
+function closeLayerPopup(){
+	 paymentBg.fadeOut(500);
+	 paymentPopup.fadeOut(100).removeClass('show');
+	 paymentYn='N';
+ }
+
+ $(document).ready( function(){
+		$('#continuepayment').click(function(){
+			closeLayerPopup();
+			paymentYn='N';
+		});
+		
+		$(window).resize(function(){
+			if(paymentYn=='1'||paymentYn=='2'){
+				paymentLayerPopup(paymentYn);	
+			}
+		});
+	});
+//]]>
+</script>
+<form id="customerRelForm" name="customerRelForm" action="https://www.epost.go.kr/usr/login/cafzc008k01.jsp">
+       <input type="hidden" name="loginType" id="loginType" value="login"/>
+       <input type="hidden" name="s_url" value="http://ekpls.epost.go.kr/xpost_custPart.jsp" />
+       <input type="hidden" name="login" value="service" />
+       <input type="hidden" name="webacc" value="" />
+</form>
+
+<div id="top_layout">
+	<!-- 180326 bjy 상단 바로가기 설치 및 메뉴 추가-->
+	<div class='new_top'>
+	    <div class="topMenu">
+	        <ul class="downWrap">
+	            <li>
+	                <span class="downBtn">앱 다운로드 : <span class="menuBar"><a href="https://www.epost.go.kr/bbs.RetrieveGuideNoticeList.comm?codetype=T">우편</a></span><span><a href="https://mall.epost.go.kr/fo/event/mobileAppBenefit.do">쇼핑</a></span></span>
+	            </li>
+	            <li>
+	                <span class="installBtn">바로가기 설치 : <span class="menuBar"><a href="https://www.epost.go.kr/bbs.RetrieveGuideNoticeList.comm?codetype=T">우편</a></span></span>
+	            </li>
+	        </ul>
+			<ul class="utile">
+			
+				<li class="n1"><a id="loginSURL" href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp" target="_top" title="로그인">로그인</a></li>
+				<li class="n2"><a href="javascript:void(0);" onclick="goJoin()" target="_top" title="회원가입">회원가입</a></li>
+			
+
+				<li class="n4"><a href="http://www.epost.go.kr/bbs.RetrieveBbsMain.comm" title="고객센터">고객센터</a></li>
+				<li class="n4"><a href="http://www.epost.go.kr/comm/etc/sitemap.jsp" title="사이트 안내">사이트 안내</a></li>
+				<li><a href="http://www.epost.go.kr/main/eng/Enpost_Introduction1.html" title="ENGLISH">ENGLISH</a></li>
+			</ul>
+		</div>
+	</div>
+	<!-- // 180326 bjy 상단 바로가기 설치 및 메뉴 추가-->
+	<div class="top_wrap">
+		<div class="logo_wrap">
+			<div class="logo"><a href="http://www.epost.go.kr/" title="메인이동"><img src="/np2assets/images/e1/logo.gif" alt="인터넷우체국 로고" /></a></div>
+			<!-- <div><img src="/np2assets/images/e1/jeje.png" alt="제제 캐릭터" style="position:absolute; left:27.5%; top:11%"/></div> -->
+			<div class="search">
+				<form name="searchform" id="searchform" method="post" action="/search/total/total.jsp"  onsubmit="return goSearch();" target="_top">
+				<input type="hidden" name="selectmenu" value="0" />
+				<input type="text" id ='query' name="query" placeholder="검색어를 입력하세요" title="검색어를 입력하세요"/>
+				<a href="#" id="btnTotalSearch" style="cursor: pointer;" title="검색"><span>검색</span></a>
+				</form>
+			</div>
+			
+            <!-- 180326 bjy 로그인 전 배너-->
+            
+            <!-- // 180326 bjy 로그인 전 -->
+			
+		</div>
+		<!-- 네비 시작 -->
+		<div class="navi" style="">
+			<div class="group" id="gnb_navi">
+				<div class="menu m8">
+					<h2><a href="#" title="페이지 이동">전체메뉴</a></h2>
+					<div class="depth2">
+						<div class="wrap n1">
+							<dl class="n1">
+								<dt><a href="http://service.epost.go.kr/" title="우편 메인이동">우편</a></dt>
+								<dd class="n1">
+									 <ul>
+										<li><a href="http://service.epost.go.kr//hybridn.HybridIntro.postal?type=A" title="전자우편">e-그린우편(舊 전자우편)</a>
+											 <ul>
+												<li><a href="http://service.epost.go.kr//hybridn.HybridIntro.postal?type=A" title="e-그린우편">e-그린우편</a></li>
+												<li><a href="http://service.epost.go.kr/front.myletter.MyletterIntro.postal" title="맞춤형편지">맞춤형편지</a></li>
+											</ul>
+										</li>
+									</ul>
+									
+									<ul>
+										<li><a href="http://service.epost.go.kr/front.leaflet.LeafletIntro.postal?type=6" title="생활정보홍보우편">생활정보홍보우편</a>
+											 <ul>
+											 	
+												<li><a href="http://service.epost.go.kr//front.leaflet.LeafletIntro.postal?type=6" title="신청접수">신청접수</a></li>
+												
+												<li><a href="http://service.epost.go.kr/front.leaflet.MonitoringLeaflet.postal" title="제작/배달현황 조회">제작/배달현황 조회</a></li>
+											</ul>
+										</li>
+									</ul>
+									
+
+									 <ul>
+										<li><a href="http://service.epost.go.kr/econprf.RetrieveEConprfReqSend.postal?type=&amp;grp=A" title="증명서비스">증명서비스</a>
+											 <ul>
+												<li><a href="http://service.epost.go.kr/econprf.RetrieveEConprfReqSend.postal?type=&amp;grp=A" title="내용증명">내용증명</a></li>
+												<li><a href="http://service.epost.go.kr/econprf.RetrieveEConprfReqReissue.postal" title="발송 후 내용증명">발송 후 내용증명</a></li>
+												<li><a href="http://service.epost.go.kr/front.deliveryProof.mainPage.postal" title="발송 후 배달증명">발송 후 배달증명</a></li>
+												
+												<li><a href="http://service.epost.go.kr/econprf.DwnSvcApplyIntro.postal" title="발송인용 등본파일">발송인용 등본파일</a></li>
+												
+												
+											</ul>
+										</li>
+									</ul>
+									<ul><!-- //////////////////////////// -->
+										<li><a href="http://service.epost.go.kr/front.commonpostplus.RetrieveAcceptIntroPlus.postal" title="간편사전접수">간편사전접수</a>
+											 <ul>
+												
+													<li class ="first"><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.retrieveSemiSmallParcelPostBoxEasyAdvRecevPage.postal&amp;login=service&amp;webacc=" title="우편함 준등기(소형포장물)">우편함 준등기<br/>(소형포장물)</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.RetrieveAcceptPlus.postal?gubun=1&amp;login=service&amp;webacc=" title="등기통상(편지·서류)">등기통상(편지·서류)</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveAcceptPlus.postal?gubun=2&amp;login=service&amp;webacc=" title="창구소포「우체국/(Eco)우체통」">창구소포「우체국/<br/>(Eco)우체통」</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems" title="국제우편">국제우편</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.AcceptPlusLabelPrint.postal?gubun=1&amp;login=service&amp;webacc=" title="주소라벨인쇄(등기통상)">주소라벨인쇄<br/>(등기통상)</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.RetrieveMyBefRecevList.postal&amp;login=plus_bsearch&amp;webacc=" title="이용내역조회/취소">이용내역조회/취소</a></li>
+												
+											</ul>
+										</li>
+									</ul>
+									 <ul>
+										<li><a href="http://service.epost.go.kr/comm.RetrievePostagSrvcStrt.postal?menu=K&amp;file=1" title="부가서비스">부가서비스</a>
+											 <ul>
+											 	
+											 	
+
+											 	 
+													<li class="first"><a href="http://service.epost.go.kr/comm.RetrievePostagSrvcStrt.postal?menu=K&amp;file=1" title="현금배달">현금배달</a></li>
+													
+													<li><a href="http://service.epost.go.kr/comm.RetrievePostagSrvcStrt.postal?menu=NEWA&amp;file=1" title="주거이전서비스 신청/결제/취소">주거이전서비스 <br/>신청/결제/취소</a></li>
+													
+													<li><a href="http://service.epost.go.kr/front.DelivPlaceChangeService.postal?type=A" title="수취인 배달장소 변경서비스">수취인 배달장소 변경서비스</a></li>
+													<li><a href="http://service.epost.go.kr/front.nomanpost.IntroPage.postal" title="무인우체국">무인우체국 가입</a></li>
+												</ul>
+										</li>
+									</ul>
+									 <ul>
+										<li>
+											
+											<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=service_bsearch" title="나의이용정보">나의 이용정보</a>
+											
+											 <ul>
+												<li>
+													
+													<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=service_bsearch" title="이용내역 조회">이용내역 조회</a>
+													
+												</li>
+												<li><a href="https://service.epost.go.kr/front.cardreceipt.RetrievePaymentinfo.postal" title="방문결제영수증 출력">방문결제영수증출력</a></li>
+												<li>
+													
+													<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?s_url=https://parcel.epost.go.kr/share.RetrieveReceiptInfo.parcel" title="모바일영수증 보관함">모바일영수증 보관함</a>
+													
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+							<dl class="n2">
+								<dt><a href="https://mall.epost.go.kr/fo/main/main.do" target="_blank" title="우체국쇼핑 새창열림">우체국쇼핑</a></dt>
+								<dd class="n1">
+									 <ul>
+										<li><a href="https://mall.epost.go.kr/fo/template/thePremium.do" target="_blank" title="특산물 새창열림">특산물<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+										
+										<li><a href="https://mall.epost.go.kr/fo/pavln/flowerSend.do" target="_blank" title="꽃배달 새창열림">꽃배달<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+										
+										<li><a href="https://mall.epost.go.kr/fo/pavln/sijangPaldo.do" target="_blank" title="전통시장 새창열림">전통시장<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+										<li><a href="https://mall.epost.go.kr/fo/main/moveOverSend.do" target="_blank" title="해외배송 새창열림">해외배송<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+										<li><a href="http://b2b.epost.go.kr/btobmall.mmain.index.btb" target="_blank" title="우체국B2B 새창열림">우체국B2B<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+									</ul>
+								</dd>
+							</dl>
+							<dl class="n3">
+							    <dt><a href="http://parcel.epost.go.kr/" title="국내소포">국내소포</a></dt>
+								<dd class="n1">
+									<ul>
+										<li>
+										
+											<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel18" title="방문접수소포(픽업)">방문접수소포(픽업)</a>
+										
+											 <ul>
+											 
+												<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel18" title="방문접수소포 예약">방문접수소포 예약</a></li>
+												<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel2" title="방문접수소포 반품예약">방문접수소포 반품예약</a></li>
+												<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel_bsearch" title="예약조회/취소">예약조회/취소</a></li>
+												<li><a href="http://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp" target="_blank" title="배달조회 - 새창으로 열림">배달조회</a></li>
+											 
+											</ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n5">
+									<ul>
+										<li>
+											<a href="http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveAcceptIntroPlus.postal" title="창구소포「우체국/(Eco)우체통」">창구소포「우체국/<br/>(Eco)우체통」</a>
+											<ul>
+												
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveAcceptPlus.postal?gubun=2&amp;login=service" title="창구소포 간편사전접수">창구소포<br/>간편사전접수</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveMyBefRecevList.postal&amp;login=plus_bsearch&amp;webacc=" title="이용내역 조회/취소">이용내역 조회/취소</a></li>
+													<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelAcceptPlusLabelPrint.postal&amp;login=service&amp;webacc=" title="라벨 인쇄">라벨 인쇄</a></li>
+												
+											</ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n2">
+									<ul>
+										<li><a href="https://parcel.epost.go.kr/front.delivpay.RetrieveDelivpayPage.parcel" title="착불배달우편물 요금 결제/조회">착불배달우편물 요금<br/>결제/조회</a></li>
+									</ul>
+								</dd>
+								
+								<dd class="n4">
+									<ul>
+									 	<li><a href="http://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp" title="이용안내">이용안내</a>
+									 		<ul>
+										 		<li class="first"><a href="http://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp" title="요금안내">요금안내</a></li>
+										 		
+												<li><a href="http://www.epost.go.kr/bbs.RetrieveFaqFrontView.comm?codetype=L&amp;code=L01" target="_blank" title="자주하는 질문">자주하는 질문</a></li>
+												<li><a href="http://parcel.epost.go.kr/parcel/use_guide/limititem_1.jsp" title="소포 포장·접수 안내">소포 포장·접수 안내</a></li>
+												<li><a href="http://parcel.epost.go.kr/parcel/use_guide/insuranceView_1.jsp" title="보험취급 및 손해배상 안내">보험취급 및 손해배상</a></li>
+									 		</ul>
+									 	</li>
+									 </ul>
+								</dd>
+							</dl>
+							<dl class="n4">
+								<dt><a href="http://ems.epost.go.kr/comm.RetrievePostagEMSSrvcCenter.postal" title="EMS·국제우편">EMS·국제우편</a></dt>
+								<dd class="n1">
+									 <ul>
+										<li><a href="https://ems.epost.go.kr/front.SmEmsAcceptIntro.postal" title="EMS·국제우편 예약">EMS·국제우편 예약</a>
+											 <ul>
+											 
+												<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems" title="국제우편스마트접수">국제우편스마트접수</a></li>
+												<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems_bsearch" title="예약조회/취소">예약조회/취소</a></li>
+											 
+											</ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n2">
+									 <ul>
+										<li><a href="http://ems.epost.go.kr/front.Tracking01.postal" title="행방조회/조사청구">행방조회/조사청구</a>
+											 <ul>
+												<li><a href="http://ems.epost.go.kr/front.Tracking01.postal" title="인터넷 행방조회">인터넷 행방조회</a></li>
+												
+												<li><a href="https://ems.epost.go.kr/iservice.EmsSendMailFormFree.postal" title="인터넷 행방조사청구">인터넷 행방조사청구</a></li>
+												
+												<li><a href="http://ems.epost.go.kr/front.Tracking04.postal" title="서면 행방조사">서면 행방조사</a></li>
+												<li><a href="http://ems.epost.go.kr/front.EmsInfoInfo01.postal" title="주요 우정청연락처">주요 우정청연락처</a></li>
+												<li><a href="http://ems.epost.go.kr/front.Tracking05.postal" title="손해배상규정">손해배상규정</a></li>
+											</ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n3">
+									 <ul>
+										<li><a href="http://ems.epost.go.kr/front.EmsCustomsPrcInfo.postal" title="통관절차대행수수료납부/조회">통관절차대행수수료<br/>납부/조회</a></li>
+										<li><a href="http://ems.epost.go.kr/front.Introduction01.postal" title="서비스안내">서비스안내</a>
+											 <ul>
+												<li><a href="http://ems.epost.go.kr/front.Introduction01.postal" title="서비스개요">서비스개요</a></li>
+												<li><a href="http://ems.epost.go.kr/front.Introduction07.postal" title="서비스절차">서비스절차</a></li>
+												<li><a href="http://ems.epost.go.kr/front.EmsApplyGetDeliveryNation.postal" title="접수가능국가">접수가능국가</a></li>
+												<li><a href="http://ems.epost.go.kr/front.Introduction04New.postal" title="보낼수있는물품/보낼수없는물품">보낼수있는물품/<br/>보낼수없는물품</a></li>
+											</ul>
+										</li>
+										<li><a title="국가별 발송조건 안내">국가별 발송조건 안내</a>
+					                        	<ul>
+					                        		<li><a href="http://ems.epost.go.kr/front.EmsApplyGoCondition.postal" onclick="return goNewLink('15', this.href);" title="EMS/EMS프리미엄">EMS/EMS프리미엄</a></li>
+													<li><a href="http://ems.epost.go.kr/front.EmsKPacketSendCondition.postal?frnMailDivcdTab=14&amp;frnTranspPartyDivcd=1" onclick="return goNewLink('16', this.href);" title="K-Packet">K-Packet</a></li>
+													<li><a href="http://ems.epost.go.kr/front.EmsParcelAirShipSendCondition.postal?frnMailDivcdTab=2&amp;frnTranspPartyDivcd=1" onclick="return goNewLink('17', this.href);" title="국제 소포/통상">국제 소포/통상</a></li>
+													
+												</ul>
+					                        </li>
+					                        <li><a href="http://ems.epost.go.kr/front.Join01.postal" title="EMS/K-Packet계약제도">EMS/K-Packet계약제도</a>
+					                        	<ul>
+					                        		<li><a href="http://ems.epost.go.kr/front.Join01.postal" title="EMS이용계약안내">EMS이용계약안내</a></li>
+													<li><a href="http://ems.epost.go.kr/front.Join02.postal" title="K-Packet이용계약안내">K-Packet이용계약안내</a></li>
+												</ul>
+					                        </li>
+                                            <li><a href="http://ems.epost.go.kr/front.EmsForwardingSvrGuide.postal" title="국제물류서비스 안내페이지">우체국 포워딩(국제물류)<br>서비스</a>
+                                            </li>
+					                        <li><a href="http://ems.epost.go.kr/front.Delivery07.postal" title="유용한 국제특송정보">유용한 국제특송정보</a></li>
+					                        <li><a href="http://ems.epost.go.kr/front.EMSForeignerGuide.postal" title="국제우편서비스 안내자료(Postal Service Guide for Foreigners)">국제우편서비스 안내자료(Postal Service Guide for Foreigners)</a>
+                        					</li>
+									</ul>
+								</dd>
+							</dl>
+							<dl class="n5">
+								<dt><a href="http://service.epost.go.kr/comm.RetrieveStampSrvcMain.postal" title="우표,엽서,카드">우표·엽서·카드</a></dt>
+								
+									<dd class="n1">    <!-- aaa -->
+										 <ul>
+											<li><a href="javascript:void(0);" onclick="goStamp()" title="기념우표 사전예약판매">기념우표 사전예약판매</a></li>
+										</ul>
+									</dd>
+									
+
+								<dd class="n1">
+									 <ul>
+										<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=1&amp;timediv=2000&amp;targetRow=1" title="우표류 ">우표류</a>
+											<ul>
+								                <li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=1&amp;stamptype=2&amp;timediv=2000&amp;targetRow=1" title="기념우표">기념우표</a></li>
+												<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=1&amp;stamptype=1&amp;timediv=2000&amp;targetRow=1" title="일반우표">일반우표</a></li>
+								                <li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=8&amp;timediv=2000&amp;targetRow=1" title="우표책ㆍ첩">우표책ㆍ첩</a></li>
+								                <li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=9&amp;timediv=2000&amp;targetRow=1" title="초일봉투">초일봉투</a></li>
+								                <li><a href="http://service.epost.go.kr/mystampn.RetrieveMyPostagKindA.postal" title="나만의우표">나만의우표</a></li>
+								                <li><a href="http://service.epost.go.kr/front.estamp.onlineStampApplication.postal" title="인터넷우표">인터넷우표</a></li>
+								               
+								            </ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n2">
+									 <ul>
+										<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=pic&amp;timediv=2000&amp;targetRow=1" title="엽서류">엽서류</a>
+											<ul>
+												<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=A&amp;timediv=2000&amp;targetRow=1" title="그림엽서">그림엽서</a></li>
+												<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=B&amp;timediv=2000&amp;targetRow=1" title="기념엽서">기념엽서</a></li>
+												<li><a href="http://service.epost.go.kr/front.imagecardn.RetrieveImageCard.postal" title="e-그린엽서">e-그린엽서</a></li>
+												<li><a href="http://service.epost.go.kr/postcard.RetrieveMyPostCdHelp.postal?ServiceGubun=O" title="고객맞춤형엽서">고객맞춤형엽서</a></li>
+												
+												<li><a href="http://service.epost.go.kr/postcard.RetrieveMyPicturePostCdHelp.postal" title="모바일엽서">모바일엽서</a></li>
+												
+								      </ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n3">
+									 <ul>
+										<li><a href="http://service.epost.go.kr/front.cardmail.RetrieveCardmailNew.postal?ServiceGubun=C" title="축하카드류">축하카드류</a>
+											<ul>
+												<li><a href="http://service.epost.go.kr/front.cardmail.RetrieveCardmailNew.postal?ServiceGubun=C" title="축하카드">축하카드</a></li>
+												
+								                 
+					                		
+												<li><a href="http://service.epost.go.kr/front.newyearcard.RetrieveNewyearcardList1.postal" title="연하카드">연하카드</a></li>
+								           		 
+											
+												<li><a href="http://service.epost.go.kr/front.cstmcard.RetrieveCardList.postal" title="맞춤형 카드">맞춤형 카드</a></li>
+											
+								            </ul>
+										</li>
+									</ul>
+								</dd>
+								<dd class="n4">
+									 <ul>
+										
+							        	<li><a href="http://stamp.epost.go.kr/" target="_blank" title="한국우표포털-새창으로 열림">한국우표포털<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+							        	<li><a href="http://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=stamp_bsearch" title="나의 이용정보">나의 이용정보</a></li>
+							        	
+									</ul>
+								</dd>
+							</dl>
+							
+							<dl class="n6">
+								
+								<dt><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=ORODT" title="골드바·우체국알뜰폰">골드바·우체국알뜰폰</a></dt>
+								<dd class="n1">
+									 <ul>
+										<li>
+											<a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=ORODT" title="골드바">골드바</a>
+											<ul>
+												<li><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=ORODT" title="오롯골드바">오롯골드바</a></li>
+												<li><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=STAMP" title="우표형골드바">우표형골드바</a></li>
+												<li><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal" title="미니골드바">미니골드바</a></li>
+												<li><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=KAKAO" title="카카오골드바">카카오골드바</a></li>
+												<li><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=TWELVE" title="십이지신골드바">십이지신골드바</a></li>
+											</ul>
+										 </li>
+								
+										<li>
+											<a href="http://www.epost.go.kr/comm.alddl.noticeList.comm" title="우체국알뜰폰">우체국알뜰폰</a>
+											<ul>
+												<li><a href="http://www.epost.go.kr/comm.alddl.noticeList.comm" title="추천 상품">추천 상품</a></li>
+												
+												<li><a href="http://www.epost.go.kr/comm.alddl.RetrieveAlddlChargeOnlineList.comm" title="온라인전용요금제">온라인전용요금제</a></li>
+												<li><a href="http://www.epost.go.kr/comm.alddl.RetrieveAlddlChargeList.comm" title="전체요금제">전체요금제</a></li>
+												
+						                		<li><a href="http://www.epost.go.kr/comm.alddl.RetrieveAlddlPhoneImgList.comm" title="단말기">단말기</a></li>
+						                		<li><a href="http://www.epost.go.kr/comm/alddl/alddl06k001.jsp" title="판매우체국찾기">판매우체국찾기</a></li>
+						                		<li><a href="http://www.epost.go.kr/postphonecs.comm" title="문의게시판">문의게시판</a></li>
+						                		<li><a href="http://www.epost.go.kr/comm.alddlord.RetrieveOnlineOrdList.comm" title="신청내역조회(O2O불가)">신청내역조회(O2O불가)</a></li>
+											</ul>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+							
+							<dl class="n7">
+								<dt><a href="http://www.epost.go.kr/comm/mobilemailbox/mobilePost01.jsp" title="모바일우편함">모바일우편함</a></dt>
+								<dd class="n1">
+									 <ul>
+										<li><a href="http://www.epost.go.kr/comm/mobilemailbox/mobilePost01.jsp" title="서비스 안내">서비스 안내</a></li>
+									</ul>
+								</dd>
+							</dl>
+							<dl class="n8">
+								<dt><a href="http://www.epost.go.kr/search/zipcode/cmzcd001k01.jsp" title="조회 서비스">조회 서비스</a></dt>
+								<dd class="n1">
+									 <ul>
+									 	<li><a href="http://www.epost.go.kr/search/zipcode/cmzcd001k01.jsp" title="우편번호 안내/검색">우편번호 안내/검색</a></li>
+										
+										 	<li><a href="https://service.epost.go.kr/front.deliveryarea.RetrieveDeliveryAreaIntro.postal" title="집배코드 부여 서비스">집배코드 부여 서비스</a></li>
+										
+										<li><a href="https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp" title="국내우편(등기/소포)배송조회">국내우편 배송조회</a></li>
+										
+										
+										<li><a href="javascript:goCostLink();" title="국내/국제 우편요금 조회">국내/국제 우편요금 조회</a></li>
+									</ul>
+								</dd>
+							</dl>
+							<dl class="n9">
+								<dt><a href="http://www.epost.go.kr/bbs.RetrieveBbsMain.comm" title="고객센터">고객센터</a></dt>
+								<dd class="n1">
+									 <ul>
+										<li><a href="http://www.epost.go.kr/main.retrieveNoticePage.comm" title="공지사항">공지사항</a></li>
+										<li><a href="http://www.epost.go.kr/main.retrieveEventPage.comm" title="이벤트">이벤트</a></li>
+										<li><a href="http://www.epost.go.kr/bbs.RetrieveBbsMain.comm" title="자주하는 질문">자주하는 질문</a></li>
+										<li><a href="http://www.epost.go.kr/bbs.RetrieveGuideNoticeList.comm" title="이용안내">이용안내</a></li>
+										<li><a href="http://www.epost.go.kr/main.retrieveTemplatePage.comm" title="서식">서식</a></li>
+										<li>
+										
+											<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=bbs&amp;route=person&amp;check_type=Y&amp;newbbstype=Q&amp;s_url=https://www.epost.go.kr/bbs.RegisterMemNewQnabbsForm.comm?check_type=Y" title="고객불편신고">고객불편신고</a>
+										
+										</li>
+										<li><a href="http://www.epost.go.kr/bbs.RetrievePraisePage.comm" title="칭찬합니다">칭찬합니다</a></li>
+										<li><a href="http://www.epost.go.kr/affair/bbs/cbfya302k01.jsp" title="국민신문고">국민신문고</a></li>
+										<li><a href="http://www.epost.go.kr/affair/bbs/cbfya302k03.jsp" title="110채팅/화상(수화)상담">110채팅/화상(수화)상담</a></li>
+										<li><a href="http://www.epost.go.kr/comm/etc/usefulGuide.jsp" onclick="return goNewLink('14',this.href);" target="_blank" title="전국 우체국 이용안내 - 새창열림">전국 우체국 이용안내</a></li>
+									</ul>
+								</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+				<div id="mnavi_layout2" class="menu m1">
+					<h2><a href="http://service.epost.go.kr/" title="우편">우편</a></h2>
+					<ul class="depth2">
+						<li class="dep"><a href="http://service.epost.go.kr/hybridn.HybridIntro.postal?type=A" title="전자우편">e-그린우편(舊 전자우편)</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://service.epost.go.kr//hybridn.HybridIntro.postal?type=A" title="e-그린우편">e-그린우편</a></li>
+								<li><a href="http://service.epost.go.kr/front.myletter.MyletterIntro.postal" title="맞춤형편지">맞춤형편지</a></li>
+							</ul>
+						</li>
+						
+								<li><a class="dep" href="http://service.epost.go.kr/front.leaflet.LeafletIntro.postal?type=6" title="생활정보홍보우편">생활정보홍보우편</a>
+									<ul class="depth3">
+									
+										<li class="first"><a href="http://service.epost.go.kr/front.leaflet.LeafletIntro.postal?type=6" title="신청접수">신청접수</a></li>
+									
+										<li ><a href="http://service.epost.go.kr/front.leaflet.MonitoringLeaflet.postal" title="제작/배달현황 조회">제작/배달현황 조회</a></li>
+									</ul>
+								</li>
+						
+
+						<li class="dep"><a href="http://service.epost.go.kr/econprf.RetrieveEConprfReqSend.postal?type=&amp;grp=A" title="증명서비스">증명서비스</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://service.epost.go.kr/econprf.RetrieveEConprfReqSend.postal?type=&amp;grp=A" title="내용증명">내용증명</a></li>
+								<li><a href="http://service.epost.go.kr/econprf.RetrieveEConprfReqReissue.postal" title="발송 후 내용증명">발송 후 내용증명</a></li>
+								<li><a href="http://service.epost.go.kr/front.deliveryProof.mainPage.postal" title="발송 후 배달증명">발송 후 배달증명</a></li>
+								
+								<li><a href="http://service.epost.go.kr/econprf.DwnSvcApplyIntro.postal" title="발송인용 등본파일">발송인용 등본파일</a></li>
+								
+								
+							</ul>
+						</li>
+						<li class="dep"><a href="http://service.epost.go.kr/front.commonpostplus.RetrieveAcceptIntroPlus.postal" title="간편사전접수" >간편사전접수</a><!-- /////////////////// -->
+							<ul class="depth3">
+								
+									<li class ="first"><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.retrieveSemiSmallParcelPostBoxEasyAdvRecevPage.postal&amp;login=service&amp;webacc=" title="우편함 준등기(소형포장물)">우편함 준등기(소형포장물)</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.RetrieveAcceptPlus.postal?gubun=1&amp;login=service&amp;webacc=" title="등기통상(편지·서류)">등기통상(편지·서류)</a></li>
+								  	<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveAcceptPlus.postal?gubun=2&amp;login=service&amp;webacc=" title="창구소포「우체국/(Eco)우체통」">창구소포「우체국/(Eco)우체통」</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems" title="국제우편">국제우편</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.AcceptPlusLabelPrint.postal?gubun=1&amp;login=service&amp;webacc=" title="주소라벨인쇄(등기통상)">주소라벨인쇄(등기통상)</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.RetrieveMyBefRecevList.postal&amp;login=plus_bsearch&amp;webacc=" title="이용내역조회/취소">이용내역조회/취소</a></li>
+								
+							</ul>
+						</li>
+						<li class="dep"><a href="http://service.epost.go.kr/comm.RetrievePostagSrvcStrt.postal?menu=K&amp;file=1" title="부가서비스" >부가서비스</a>
+							<ul class="depth3">
+								
+								
+
+								
+								<li class ="first"><a href="http://service.epost.go.kr/comm.RetrievePostagSrvcStrt.postal?menu=K&amp;file=1" title="현금배달">현금배달</a></li>  <!-- aaa -->
+
+                
+								<li><a href="http://service.epost.go.kr/comm.RetrievePostagSrvcStrt.postal?menu=NEWA&amp;file=1" title="주거이전서비스 신청/결제/취소">주거이전서비스 <br/>신청/결제/취소</a></li>
+								
+								<li><a href="http://service.epost.go.kr/front.DelivPlaceChangeService.postal?type=A" title="수취인 배달장소 변경서비스">수취인 배달장소 변경서비스</a></li>
+								<li><a href="http://service.epost.go.kr/front.nomanpost.IntroPage.postal" title="무인우체국">무인우체국 가입</a></li>
+							</ul>
+						</li>
+						<li class="dep">
+							
+								<a href="http://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=service_bsearch" title="나의 이용정보">나의 이용정보</a>
+							
+							<ul class="depth3">
+								<li class="first">
+									
+									<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=service_bsearch" title="나의 이용정보">나의 이용정보</a>
+									
+								</li>
+								<li><a href="https://service.epost.go.kr/front.cardreceipt.RetrievePaymentinfo.postal" title="방문결제영수증 출력">방문결제영수증출력</a></li>
+								<li>
+									
+									<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?s_url=https://parcel.epost.go.kr/share.RetrieveReceiptInfo.parcel" title="모바일영수증 보관함">모바일영수증 보관함</a>
+									
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+				<div class="menu m2">
+					<h2><a href="https://mall.epost.go.kr/fo/main/main.do" title="우체국쇼핑 새창열림">우체국쇼핑</a></h2>
+					<ul class="depth2">
+						<li><a href="https://mall.epost.go.kr/fo/template/thePremium.do" target="_blank" title="특산물 새창열림">특산물<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+						
+						<li><a href="https://mall.epost.go.kr/fo/pavln/flowerSend.do" target="_blank" title="꽃배달 새창열림">꽃배달<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+						
+						<li><a href="https://mall.epost.go.kr/fo/pavln/sijangPaldo.do" target="_blank" title="전통시장 새창열림">전통시장<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+						<li><a href="https://mall.epost.go.kr/fo/main/moveOverSend.do" target="_blank" title="해외배송 새창열림">해외배송<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+						<li><a href="http://b2b.epost.go.kr/btobmall.mmain.index.btb" target="_blank" title="우체국B2B 새창열림">우체국B2B<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+
+					</ul>
+				</div>
+				<div class="menu m3">
+					<h2><a href="http://parcel.epost.go.kr/" title="국내소포">국내소포</a></h2>
+					<ul class="depth2">
+						<li class="dep">
+						
+							<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel18" title="방문접수소포(픽업)">방문접수소포(픽업)</a>
+						
+							<ul class="depth3">
+								 
+									<li class="first"><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel18" title="방문접수소포 예약">방문접수소포 예약</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel2" title="방문접수소포 반품예약">방문접수소포 반품예약</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=parcel_bsearch" title="예약조회/취소">예약조회/취소</a></li>
+									<li><a href="http://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp" target="_blank" title="배달조회 새창열림">배달조회</a></li>
+								 
+							</ul>
+						</li>
+						<li class="dep">
+							<a href="http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveAcceptIntroPlus.postal" title="창구소포「우체국/(Eco)우체통」">창구소포「우체국/<br/>(Eco)우체통」</a>
+							<ul class="depth3">
+								
+									<li class="first"><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveAcceptPlus.postal?gubun=2&amp;login=service" title="창구소포 간편사전접수">창구소포 간편사전접수</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelRetrieveMyBefRecevList.postal&amp;login=plus_bsearch&amp;webacc=" title="이용내역조회/취소">이용내역 조회/취소</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?loginType=login&amp;s_url=http://service.epost.go.kr/front.commonpostplus.ParcelAcceptPlusLabelPrint.postal&amp;login=service&amp;webacc=" title="라벨인쇄">라벨 인쇄</a></li>
+								
+							</ul>
+						</li>
+						<li><a href="https://parcel.epost.go.kr/front.delivpay.RetrieveDelivpayPage.parcel" title="착불배달우편물 요금 결제/조회">착불배달우편물 요금<br/>결제/조회</a></li>
+						
+						<li class="dep"><a href="http://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp" title="이용안내">이용안내</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp" title="요금안내">요금안내</a></li>
+								
+								<li><a href="http://www.epost.go.kr/bbs.RetrieveFaqFrontView.comm?codetype=L&amp;code=L01" target="_blank" title="자주하는 질문">자주하는 질문</a></li>
+								<li><a href="http://parcel.epost.go.kr/parcel/use_guide/limititem_1.jsp" title="소포 포장·접수 안내">소포 포장·접수 안내</a></li>
+								<li><a href="http://parcel.epost.go.kr/parcel/use_guide/insuranceView_1.jsp" title="보험취급 및 손해배상 안내">보험취급 및 손해배상</a></li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+
+				<div class="menu m4">
+					<h2><a href="http://ems.epost.go.kr/comm.RetrievePostagEMSSrvcCenter.postal" title="EMS·국제우편">EMS·국제우편</a></h2>
+					<ul class="depth2">
+						<li class="dep">
+						
+							<a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems" title="EMS·국제우편 예약">EMS·국제우편 예약</a>
+						
+							<ul class="depth3">
+								 
+									<li class="first"><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems" title="국제우편스마트접수">국제우편스마트접수</a></li>
+									<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems_bsearch" title="예약조회/취소">예약조회/취소</a></li>
+								 
+							</ul>
+						</li>
+						<li class="dep"><a href="http://ems.epost.go.kr/front.EmsDeliveryDelivery01.postal" title="국가별 요금안내">국가별 요금안내</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://ems.epost.go.kr/front.EmsDeliveryDelivery01.postal" title="배달소요일/요금조회">배달소요일/요금조회</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsDeliveryDelivery02.postal" title="국제우편 요금표">국제우편 요금표</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsDeliveryDelivery04.postal" title="국가별 요금적용 지역">국가별 요금적용 지역</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsSurveySurvey03.postal" title="주요국가 휴일정보">주요국가 휴일정보</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Delivery03.postal" title="부가취급 수수료">부가취급 수수료</a></li>
+							</ul>
+						</li>
+						<li class="dep"><a href="http://ems.epost.go.kr/front.Tracking01.postal" title="행방조회/조사청구">행방조회/조사청구</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://ems.epost.go.kr/front.Tracking01.postal" title="인터넷 행방조회">인터넷 행방조회</a></li>
+								
+								<li><a href="https://ems.epost.go.kr/iservice.EmsSendMailFormFree.postal" title="인터넷 행방조사청구">인터넷 행방조사청구</a></li>
+								
+								<li><a href="http://ems.epost.go.kr/front.Tracking04.postal" title="서면 행방조사">서면 행방조사</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsInfoInfo01.postal" title="주요 우정청연락처">주요 우정청연락처</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Tracking05.postal" title="손해배상규정">손해배상규정</a></li>
+							</ul>
+						</li>
+						<li><a href="http://ems.epost.go.kr/front.EmsCustomsPrcInfo.postal" title="통관절차대행수수료 납부/조회">통관절차대행수수료<br/>납부/조회</a></li>
+                        <li class="dep"><a href="http://ems.epost.go.kr/front.Introduction01.postal" title="서비스안내">서비스안내</a>
+                        	<ul class="depth3">
+                        		<li class="first"><a href="http://ems.epost.go.kr/front.Introduction01.postal" title="서비스개요">서비스개요</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Introduction07.postal" title="서비스절차">서비스절차</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsApplyGetDeliveryNation.postal" title="접수가능국가">접수가능국가</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Introduction04New.postal" title="보낼수있는물품/보낼수없는물품">보낼수있는물품/보낼수없는물품</a></li>
+							</ul>
+                        </li>
+                        <li class="dep"><a title="국가별 발송조건 안내">국가별 발송조건 안내</a>
+                        	<ul class="depth3">
+                        		<li class="first"><a href="http://ems.epost.go.kr/front.EmsApplyGoCondition.postal" onclick="return goNewLink('15', this.href);" title="EMS/EMS프리미엄">EMS/EMS프리미엄</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsKPacketSendCondition.postal?frnMailDivcdTab=14&amp;frnTranspPartyDivcd=1" onclick="return goNewLink('16', this.href);" title="K-Packet">K-Packet</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsParcelAirShipSendCondition.postal?frnMailDivcdTab=2&amp;frnTranspPartyDivcd=1" onclick="return goNewLink('17', this.href);" title="국제 소포/통상">국제 소포/통상</a></li>
+								
+							</ul>
+                        </li>
+                        <li class="dep"><a href="http://ems.epost.go.kr/front.Join01.postal" title="EMS/K-Packet계약제도">EMS/K-Packet계약제도</a>
+                        	<ul class="depth3">
+                        		<li class="first"><a href="http://ems.epost.go.kr/front.Join01.postal" title="EMS이용계약안내">EMS이용계약안내</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Join02.postal" title="K-Packet이용계약안내">K-Packet이용계약안내</a></li>
+							</ul>
+                        </li>
+                        <li><a href="http://ems.epost.go.kr/front.EmsForwardingSvrGuide.postal" title="국제물류서비스 안내페이지">우체국 포워딩(국제물류)<br>서비스</a>
+                        </li>
+                        <li class="dep"><a href="http://ems.epost.go.kr/front.Delivery07.postal" title="유용한 국제특송정보">유용한 국제특송정보</a>
+                        	<ul class="depth3">
+								<li class="first"><a href="http://ems.epost.go.kr/front.Delivery07.postal" title="세계주요국가시간">세계주요국가시간</a></li>
+								<li><a href="http://ems.epost.go.kr/front.InfoGuidebook13G.postal" title="주요물품 영문표기">주요물품 영문표기</a></li>
+								<li><a href="http://ems.epost.go.kr/front.EmsSearchHscode.postal?openGubun=Y" title="상품(HSCODE)검색">상품(HSCODE)검색</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Info_01.postal" title="상업송장쓰는법">상업송장쓰는법</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Info_05.postal" title="수출우편물 발송확인">수출우편물 발송확인</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Info_06.postal" title="미국행식품사전신고">미국행식품사전신고</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Info_07.postal" title="국제우편물 동·식물 검역 안내">국제우편물 동·식물 검역 안내</a></li>
+								<li><a href="http://ems.epost.go.kr/front.Info_08.postal" title="브러싱 스캠 안내">브러싱 스캠 안내</a></li>
+							</ul>
+                        </li>
+                        <li><a href="http://ems.epost.go.kr/front.EMSForeignerGuide.postal" title="국제우편서비스 안내자료(Postal Service Guide for Foreigners)">국제우편서비스 안내자료<span style="font-size: 11px;">(Postal Service Guide for Foreigners)</span></a>
+                        </li>
+					<!-- 2016.04.05 기존 메뉴 백업
+					
+						<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems&amp;s_url=https://ems.epost.go.kr/front.EmsApply1100c.postal" title="페이지이동">EMS 방문접수 예약</a></li>
+						<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems&amp;s_url=https://ems.epost.go.kr/front.EmsApply1100s.postal" title="페이지이동">EMS e-쉬핑 창구접수</a></li>
+						<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems_bsearch&amp;s_url=https://ems.epost.go.kr/front.EmsApply2000c.postal" title="페이지이동">예약조회/취소</a></li>
+					
+						<li><a href="http://ems.epost.go.kr/front.EmsCustomsPrcInfo.postal" title="페이지이동">통관절차대행수수료납부</a></li>
+					 -->
+					</ul>
+				</div>
+				<div class="menu m5">
+					<h2><a href="http://service.epost.go.kr/comm.RetrieveStampSrvcMain.postal" title="우표ㆍ엽서ㆍ카드">우표ㆍ엽서ㆍ카드</a></h2>
+					<ul class="depth2">
+						
+							<li><a href="javascript:void(0);" onclick="goStamp()" title="기념우표 사전예약판매">기념우표 사전예약판매</a></li>    <!-- aaa -->
+							
+						<li class="dep"><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=1&amp;timediv=2000&amp;targetRow=1" title="우표류">우표류</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=1&amp;stamptype=2&amp;timediv=2000&amp;targetRow=1" title="기념우표">기념우표</a></li>
+								<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=1&amp;stamptype=1&amp;timediv=2000&amp;targetRow=1" title="일반우표">일반우표</a></li>
+								<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=8&amp;timediv=2000&amp;targetRow=1" title="우표책ㆍ첩">우표책ㆍ첩</a></li>
+								<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=9&amp;timediv=2000&amp;targetRow=1" title="초일봉투">초일봉투</a></li>
+								<li><a href="http://service.epost.go.kr/mystampn.RetrieveMyPostagKindA.postal" title="나만의우표">나만의우표</a></li>
+								<li><a href="http://service.epost.go.kr/front.estamp.onlineStampApplication.postal" title="인터넷우표">인터넷우표</a></li>
+								
+							</ul>
+						</li>
+						<li class="dep"><a href="http://service.epost.go.kr/front.imagecardn.RetrieveImageCard.postal" title="엽서류">엽서류</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=A&amp;timediv=2000&amp;targetRow=1" title="그림엽서">그림엽서</a></li>
+								<li><a href="http://service.epost.go.kr/stamp.RetrievePostagGoodsList.postal?svctype=B&amp;timediv=2000&amp;targetRow=1" title="기념엽서">기념엽서</a></li>
+								<li><a href="http://service.epost.go.kr/front.imagecardn.RetrieveImageCard.postal" title="e-그린엽서">e-그린엽서</a></li>
+								<li><a href="http://service.epost.go.kr/postcard.RetrieveMyPostCdHelp.postal?ServiceGubun=O" title="고객맞춤형엽서">고객맞춤형엽서</a></li>
+								
+								<li><a href="http://service.epost.go.kr/postcard.RetrieveMyPicturePostCdHelp.postal" title="모바일엽서">모바일엽서</a></li>
+								
+							</ul>
+						</li>
+						<li class="dep"><a href="http://service.epost.go.kr/front.cardmail.RetrieveCardmailNew.postal?ServiceGubun=C" title="축하카드류">축하카드류</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://service.epost.go.kr/front.cardmail.RetrieveCardmailNew.postal?ServiceGubun=C" title="축하카드">축하카드</a></li>
+								
+								
+	                		
+								<li><a href="http://service.epost.go.kr/front.newyearcard.RetrieveNewyearcardList1.postal" title="연하카드">연하카드</a></li>
+				           		 
+							
+								<li><a href="http://service.epost.go.kr/front.cstmcard.RetrieveCardList.postal" title="맞춤형 카드">맞춤형 카드</a></li>
+							
+							</ul>
+						</li>
+					
+						<li><a href="http://stamp.epost.go.kr/" target="_blank" title="한국우표포털 새창열림">한국우표포털<img class="ma_t_6 m_l_5" src="https://www.epost.go.kr//images/new_open_img.png" alt="새창열림" /></a></li>
+						<li><a href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=stamp_bsearch" title="나의 이용정보">나의 이용정보</a></li>
+					
+					</ul>
+				</div>
+				
+				<div class="menu m6">
+					
+					<h2><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=ORODT" title="골드바ㆍ우체국알뜰폰">골드바ㆍ우체국알뜰폰</a></h2>
+					<ul class="depth2">
+						<li class="dep"><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=ORODT" title="골드바">골드바</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=ORODT" title="오롯골드바">오롯골드바</a></li>
+								<li class=""><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=STAMP" title="우표형골드바">우표형골드바</a></li>
+								<li class=""><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal" title="미니골드바">미니골드바</a></li>
+								<li class=""><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=TWELVE" title="십이지신골드바">십이지신골드바</a></li>
+								<li class=""><a href="http://service.epost.go.kr/goldbar.RetrievesGoldBarGoodsList.postal?goodsdiv=KAKAO" title="카카오골드바">카카오골드바</a></li>
+							</ul>
+						</li>
+					
+						<li class="dep"><a href="http://www.epost.go.kr/comm.alddl.noticeList.comm" title="우체국알뜰폰">우체국알뜰폰</a>
+							<ul class="depth3">
+								<li class="first"><a href="http://www.epost.go.kr/comm.alddl.noticeList.comm" title="추천 상품">추천 상품</a></li>
+								
+								<li class=""><a href="http://www.epost.go.kr/comm.alddl.RetrieveAlddlChargeOnlineList.comm" title="온라인전용요금제">온라인전용요금제</a></li>
+								<li class=""><a href="http://www.epost.go.kr/comm.alddl.RetrieveAlddlChargeList.comm" title="전체요금제">전체요금제</a></li>
+								
+								<li class=""><a href="http://www.epost.go.kr/comm.alddl.RetrieveAlddlPhoneImgList.comm" title="단말기">단말기</a></li>
+								<li class=""><a href="http://www.epost.go.kr/comm/alddl/alddl01k001.jsp" title="알뜰폰 소개">알뜰폰 소개</a></li>
+								<li class=""><a href="http://www.epost.go.kr/comm/alddl/alddl04k001.jsp" title="가입절차">가입절차</a></li>
+								<li class=""><a href="http://www.epost.go.kr/bbs.RetrieveFaqFrontView.comm?codetype=U&amp;code=U01" title="자주하는 질문">자주하는 질문</a></li>
+								<li class=""><a href="http://www.epost.go.kr/comm/alddl/alddl06k001.jsp" title="판매우체국찾기">판매우체국찾기</a></li>
+								<li class=""><a href="http://www.epost.go.kr/postphonecs.comm" title="문의게시판">문의게시판</a></li>
+		                		<li class=""><a href="http://www.epost.go.kr/comm.alddlord.RetrieveOnlineOrdList.comm" title="신청내역조회(O2O불가)">신청내역조회(O2O불가)</a></li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+				
+				<div class="menu m7">
+					<h2><a href="http://www.epost.go.kr/comm/mobilemailbox/mobilePost01.jsp" title="모바일우편함">모바일우편함</a></h2>
+					<ul class="depth2">
+						<li><a href="http://www.epost.go.kr/comm/mobilemailbox/mobilePost01.jsp" title="서비스 안내">서비스 안내</a></li>
+					</ul>
+				</div>
+				<div class="menu m9">
+					<h2><a href="http://biz.epost.go.kr/eportal/loginProcessFrmEps.jsp" target="_blank" title="계약고객전용 새창열림" style="color:#fff; font-size: 18px;line-height: 50px;">계약고객전용parcel</a></h2>
+				</div>
+			</div>
+		</div>
+		<!-- 네비 끝 -->
+	</div>
+</div>
+
+<!-- 탑레이아웃 끝-->
+<!-- 서브바디레이아웃 시작 -->
+<div id="sbody_layout">
+    <!-- 왼쪽메뉴 시작 -->
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" src="/np2assets/js/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="/np2assets/js/jquery.easing.js"></script>
+<script type="text/javascript" src="/np2assets/js/common.js"></script>
+<script type="text/javascript">
+	$(function(){
+		var ifrCss = {"position":"absolute","z-index":"99999","width":"190px"};
+		var lnbHeight = $(".lnb").outerHeight();
+		var memoryHeight = $(".lnb").outerHeight();
+
+		$(".lnb").mouseleave(function(){$("#lnb_ifr",parent.document).css("height",memoryHeight);});
+		$(".lnb").find("a").last().focusout(function(){$("#lnb_ifr",parent.document).css("height",memoryHeight);});
+		$("#lnb_ifr",parent.document).css(ifrCss);
+		$(".lnbList li a").click(function(){
+			lnbHeight = $(".lnb").outerHeight();
+			$("#lnb_ifr",parent.document).css("height",lnbHeight);
+		});
+		$("#lnb_ifr",parent.document).css("height",lnbHeight);
+	});
+
+	//보험취급 및 손해보상 안내 보기
+	function fncViewInsurance()
+	{
+	        window.open("/parcel/use_guide/insuranceView.jsp","insuranceView","location=0,toolbar=no,width=500,height=520,scrollbars=no,directories=no,status=no,resizable=no,menubar=no,left=100,top=100");
+	     return false;
+	}
+</script>
+<script type="text/javascript">
+//<![CDATA[
+
+$(document).ready(function(){
+
+	$('#SmEmsApply1100s').click(function(){
+		return smartSub();
+	});
+
+	$('#EmsApply2000c').click(function(){
+		return searchSub();
+	});
+
+	$('#EmsApplyGoCondition').click(function(){
+		var url = "/front.EmsApplyGoCondition.postal";
+		window.open(url,'','status=no, width=800,height=670,scrollbars=yes,left=150,top=150');
+	});
+
+	$('#EmsKPacketSendCondition').click(function(){
+		var url = "/front.EmsKPacketSendCondition.postal";
+		window.open(url,'','status=no, width=800,height=670,scrollbars=yes,left=150,top=150');
+	});
+
+	$('#EmsParcelAirShipSendCondition').click(function(){
+		var url = "/front.EmsParcelAirShipSendCondition.postal?frnMailDivcdTab=2&frnTranspPartyDivcd=1";
+		window.open(url,'','status=no, width=800,height=670,scrollbars=yes,left=150,top=150');
+	});
+
+});
+
+var rollCnt=1;
+function isAccessNew(e){
+	var kNum;
+	var eType ="";
+
+	//마우스클릭
+	if(e.type == "click"){
+		eType ="click";
+	}
+
+	//keypress
+	if(e.which){//IE9 이상,Firefox,Opera,Safari
+		kNum = e.which;
+	}else if(window.event){//IE8 and earlier
+		kNum = event.keyCode;
+	}
+
+	//마우스클릭 or keypress(enter)
+	if ( eType == "click" || kNum == 13 ) {
+		return true;
+	}
+	else{
+		return false;
+	}
+}
+
+function autoRolling(){
+  // alert(rollCnt);
+   for(var i=1; i<6; i++){
+        var obj = document.getElementById("shopdiv"+i);
+
+        if(i == rollCnt){
+            obj.style.display = "block";
+        }else{
+            obj.style.display = "none";
+        }
+    }
+    rollCnt++;
+
+    if(rollCnt == 6){
+       rollCnt=1;
+    }
+
+    setTimeout('autoRolling()','5000');
+}
+
+function shopeventtog(tot,num,e){
+        for(var i=1; i<tot; i++){
+            var obj = document.getElementById("shopdiv"+i);
+
+            if(i == num){
+                obj.style.display = "block";
+            }else{
+                obj.style.display = "none";
+            }
+        }
+
+        return false;
+}
+
+function emsucc(num){
+    var v_top = (screen.height - 330)/2;
+    var v_left = (screen.width - 405)/2;
+    var url;
+    if(num == 1){
+        url="https://ems.epost.go.kr/postal/front/ems/ems_ucc_2.html";
+    }else if(num == 2){
+        url="https://ems.epost.go.kr/postal/front/ems/ems_ucc_2.html";
+    }else if(num == 3){
+        url="https://ems.epost.go.kr/postal/front/ems/ems_ucc_3.html";
+    }else if(num == 4){
+        url="https://ems.epost.go.kr/postal/front/ems/ems_ucc_4.html";
+    }else if(num == 5){
+        url="https://ems.epost.go.kr/postal/front/ems/ems_ucc_5.html";
+    }
+
+    window.open(url,'emsuccpop', 'width=405,height=330,scrollbars=no,resizable=yes,toolbars=no,menubar=no,directories=no,status=no,location=no,top=' + v_top + ',left=' + v_left);
+}
+
+function find_EngZip() {
+    window.open("http://www.koreapost.go.kr/english/kpfindzip/kpfindzipselect.jsp","","width=515, height=550, scrollbars=yes");
+}
+
+function smartSub() {
+
+		var loginid  = "";
+
+		if(false) {
+			document.getElementById("left").chk_menu.value = "request";
+			document.getElementById("left").action = "https://ems.epost.go.kr/front.SmEmsApply1100s.postal";
+			document.getElementById("left").submit();
+		} else {
+			document.emsLeftFrm.login.value = "service";
+			document.emsLeftFrm.prepayYn.value = "N";
+			document.emsLeftFrm.s_url.value = "https://ems.epost.go.kr/util.RetrievePostagSrvcRedir.postal?t_url=/front.SmEmsApply1100s.postal?prepayYn=N&amp;go=EMS";
+			document.emsLeftFrm.action = LOGINURL;
+			document.emsLeftFrm.submit();
+
+		}
+		return false;
+}
+
+function searchSub() {
+
+		var loginid  = "";
+
+
+		if(false) {
+			document.getElementById("left").chk_menu.value = "request";
+			document.getElementById("left").action = "https://ems.epost.go.kr/front.EmsApply2000c.postal";
+			document.getElementById("left").submit();
+		} else {
+			document.emsLeftFrm.login.value = "ems_bsearch";
+			document.emsLeftFrm.prepayYn.value = "N";
+			document.emsLeftFrm.s_url.value = "https://ems.epost.go.kr/util.RetrievePostagSrvcRedir.postal?t_url=/front.EmsApply2000c.postal?go=EMS";
+			document.emsLeftFrm.action = LOGINURL;
+			document.emsLeftFrm.submit();
+
+		}
+		return false;
+}
+
+function popupDCCard() {
+
+	wWidth = 700;
+	wHight = 800;
+
+	wX = (window.screen.width - wWidth) / 2;
+	wY = (window.screen.height - wHight) / 2;
+
+	var w = window.open("http://service.epost.go.kr/main/popup/discountCard_guide.html", "popupDCCard", "directories=no,toolbar=no,scrollbars=yes,left="+wX+",top="+wY+",width="+wWidth+",height="+wHight);
+
+	return false;
+}
+
+function popupSetting() {
+
+	wWidth = 630;
+	wHight = 790;
+
+	wX = (window.screen.width - wWidth) / 2;
+	wY = (window.screen.height - wHight) / 2;
+
+	var w = window.open("http://service.epost.go.kr/main/popup/browserGuide.jsp", "popupSetting", "directories=no,toolbar=no,scrollbars=yes,left="+wX+",top="+wY+",width="+wWidth+",height="+wHight);
+
+	return false;
+}
+//]]>
+</script>
+
+	<!-- 왼쪽메뉴 시작 -->
+<span class="lnb_toggle"><a href="#" title="메뉴열림"><img src="/np2assets/images/inc/left_btn_menu.gif" alt="menu" /></a></span>
+<div class="lnb hide">
+		<form name="emsLeftFrm" method="post" action="">
+				<input type="hidden" name="login" value="" />
+				<input type="hidden" name="prepayYn" value="" />
+				<input type='hidden' name='s_url' value="" />
+		</form>
+		<form name="left" id="left" method="post" action="">
+		<input type="hidden" name="chk_menu" />
+	<h2><a id="Submenu" href="https://ems.epost.go.kr/" title="EMS·국제우편">EMS·국제우편</a></h2>
+	<ul class="lnbList">
+		<li ><a href="#" title="EMS·국제우편 예약">EMS·국제우편 예약</a>
+			<ul>
+				
+				<li class="first "><a target="_parent" href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems" title="국제우편스마트접수">국제우편스마트접수</a></li>
+				<li ><a target="_parent" href="https://www.epost.go.kr/usr/login/cafzc008k01.jsp?login=ems_bsearch" title="예약조회/취소">예약조회/취소</a></li>
+				
+			</ul>
+		</li>
+        <li  class="current" ><a href="#" title="국가별 요금안내">국가별 요금안내</a>
+			<ul>
+				<li class="first "><a target="_parent" href="https://ems.epost.go.kr/front.EmsDeliveryDelivery01.postal" title="배달소요일/요금조회">배달소요일/요금조회</a></li>
+				<li  class="on" ><a target="_parent" href="https://ems.epost.go.kr/front.EmsDeliveryDelivery02.postal" title="국제우편 요금표">국제우편 요금표</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.EmsDeliveryDelivery04.postal" title="국가별 요금적용 지역">국가별 요금적용 지역</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.EmsSurveySurvey03.postal" title="주요국가 휴일정보">주요국가 휴일정보</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Delivery03.postal" title="부가취급 수수료">부가취급 수수료</a></li>
+			</ul>
+        </li>
+		<li ><a href="#" title="행방조회/조사청구">행방조회/조사청구</a>
+			<ul>
+				<li class="first "><a target="_parent" href="https://ems.epost.go.kr/front.Tracking01.postal" title="인터넷 행방조회">인터넷 행방조회</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/iservice.EmsSendMailFormFree.postal" title="인터넷 행방조사청구">인터넷 행방조사청구</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Tracking04.postal" title="서면 행방조사">서면 행방조사</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.EmsInfoInfo01.postal" title="주요 우정청연락처">주요 우정청연락처</a></li>
+				<li ><a target="_parent" href="/front.Tracking05.postal" title="">손해배상규정</a></li>
+			</ul>
+		</li>
+        <li ><a id="customs_prc" target="_parent" href="/front.EmsCustomsPrcInfo.postal" title="통관절차대행수수료납부/조회">통관절차대행수수료납부/조회</a></li>
+		<li ><a href="#" title="서비스안내">서비스안내</a>
+			<ul>
+				<li class="first "><a target="_parent" href="https://ems.epost.go.kr/front.Introduction01.postal" title="">서비스개요</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Introduction07.postal" title="">서비스절차</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.EmsApplyGetDeliveryNation.postal" title="">접수가능국가</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Introduction04.postal" title="">보낼수있는물품/보낼수없는물품</a></li>
+			</ul>
+		</li>
+		<li ><a href="#" title="국가별 발송조건 안내">국가별 발송조건 안내</a>
+			<ul>
+				<li class="first "><a target="_parent" href="#" id="EmsApplyGoCondition" title="EMS/EMS프리미엄">EMS/EMS프리미엄</a></li>
+				<li ><a target="_parent" href="#" id="EmsKPacketSendCondition" title="K-Packet">K-Packet</a></li>
+				<li ><a target="_parent" href="#" id="EmsParcelAirShipSendCondition" title="국제 소포/통상">국제 소포/통상</a></li>
+			</ul>
+		</li>
+		<li ><a href="#">EMS/K-Packet계약제도</a>
+			<ul>
+				<li class="first "><a target="_parent" href="https://ems.epost.go.kr/front.Join01.postal" title="EMS이용계약안내">EMS이용계약안내</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Join02.postal" title="K-Packet이용계약안내">K-Packet이용계약안내</a></li>
+			</ul>
+		</li>
+        <li >
+            <a id="forwardingSvr_guide" target="_parent" href="https://ems.epost.go.kr/front.EmsForwardingSvrGuide.postal" title="국제물류서비스 안내페이지">우체국 포워딩(국제물류) 서비스</a>
+        </li>
+		<li ><a href="#" title="유용한국제특송정보">유용한국제특송정보</a>
+			<ul>
+				<li class="first "><a target="_parent" href="https://ems.epost.go.kr/front.Delivery07.postal" title="세계주요국가시간">세계주요국가시간</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.InfoGuidebook13G.postal" title="주요물품 영문표기">주요물품 영문표기</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.EmsSearchHscode.postal?openGubun=Y" title="상품(HSCODE)검색">상품(HSCODE)검색</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Info_01.postal" title="상업송장쓰는법">상업송장쓰는법</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Info_05.postal" title="수출우편물 발송확인">수출우편물 발송확인</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Info_06.postal" title="미국행식품사전신고">미국행식품사전신고</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Info_07.postal" title="국제우편물 동·식물 검역 안내">국제우편물 동·식물 검역 안내</a></li>
+				<li ><a target="_parent" href="https://ems.epost.go.kr/front.Info_08.postal" title="브러싱 스캠 안내">브러싱 스캠 안내</a></li>
+			</ul>
+		</li>
+		<li >
+			<a id="foreigner_guide" target="_parent" href="https://ems.epost.go.kr/front.EMSForeignerGuide.postal" title="국제우편서비스 안내자료">
+			<span style="line-height:1.8;">국제우편서비스 안내자료</span><span class="dis_block" style="line-height:1.2;font-size:11.5px;">(Postal Service Guide for Foreigners)</span>
+			</a>
+        </li>
+        <li  style="display:none;">
+            <ul>
+                <li "><a target="_parent" href="https://ems.epost.go.kr/front.EMSAcceptManualMobile.postal" title="EMS스마트접수(앱)매뉴얼 바로가기">EMS스마트접수(앱)매뉴얼 바로가기</a></li>
+            </ul>
+		</li>
+	</ul>
+	</form>
+
+	<ul class="benefit">
+		<!-- <li class="first"><a href="#" onclick="return popupDCCard();" title="할인카드 안내 새창열기">할인카드 안내</a></li> -->
+		<li class="first"><a href="#" onclick="return popupSetting();" title="환경설정 안내 새창열기">환경설정 안내</a></li>
+	</ul>
+
+	<dl class="customer">
+		<dt>상담문의</dt>
+		<dd>
+			<strong>1588-1300</strong>
+			평일:09:00~18:00 <br />
+			토요일/공휴일 휴무<br />
+			(발신자부담)
+
+		</dd>
+	</dl>
+</div>
+
+    <!-- 왼쪽메뉴 끝 -->
+
+<form name="fare" id="fare" method="post" action="/front.EmsDeliveryDelivery02.postal">
+
+    <!-- 컨텐츠 시작 -->
+    <div id="contents_layout3" class="contents_wrap3">
+        <div class="page_title" style="margin: 0px 0px 30px 0px;">
+            <h3>국제우편 요금표</h3>
+            <ul class="location">
+                <li class="icon">HOME</li>
+                <li>우체국 EMS</li>
+                <li>국가별 요금안내</li>
+                <li class="last">국제우편 요금표</li>
+            </ul>
+        </div>
+        <div class="contents">
+            <!-- 스크립트 탭 시작 -->
+            <div class="tab_menu v3">
+                <!-- menu1 시작 -->
+                <div class="menu_wrap on">
+                    <div class="btn n1"><a href="/front.EmsDeliveryDelivery02.postal" title="EMS 요금표">EMS 요금표</a></div>
+                    <!-- 탭 컨텐츠 시작 -->
+                    <div class="tab_contents">
+                        <!-- S : 컨텐츠 -->
+                        <div class="box_wrap1 v6 mod radioChange">
+                            <span><input type="radio" name="paper" id="paperY" value="Y" checked /><label for="paperY">서류</label></span>
+                            <span><input type="radio" name="paper" id="paperN" value="N" /><label for="paperN">비서류</label></span>
+                            <a id="popNotice" href="/front.EmsNewsList.postal?db=notice&taget=010&value=추가운송수수료" target="_blank" class="btn_s" style="cursor:pointer;position:absolute; right:0;top:2px;margin-right:5px" title="추가운송수수료 공지사항 ">추가운송수수료 공지사항</a>
+                        </div>
+
+                        <div class="radioCon on">
+                            <div class="h4_wrap m_b_0">
+                                <div class="title_wrap">
+
+                                    <h4>서류</h4>
+
+                                </div>
+                                <div class="fix_wrap">
+                                    <table class="table_col" width="100%" border="0" cellspacing="0" cellpadding="0" summary="">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">중량(kg)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        
+                                            <tr><td>0.3</td></tr>
+                                        
+                                            <tr><td>0.5</td></tr>
+                                        
+                                            <tr><td>0.75</td></tr>
+                                        
+                                            <tr><td>1</td></tr>
+                                        
+                                            <tr><td>1.25</td></tr>
+                                        
+                                            <tr><td>1.5</td></tr>
+                                        
+                                            <tr><td>1.75</td></tr>
+                                        
+                                            <tr><td>2</td></tr>
+                                        
+                                        </tbody>
+                                    </table>
+                                    <div class="tbl_wrap">
+                                        <table class="table_col" width="100%" border="0" cellspacing="0" cellpadding="0" summary="">
+                                            <thead>
+                                                <tr>
+                                                    
+                                                    <th scope="col">호주</th>
+                                                    <th scope="col">브라질</th>
+                                                    <th scope="col">캐나다</th>
+                                                    <th scope="col">중국</th>
+                                                    <th scope="col">프랑스</th>
+                                                    <th scope="col">독일</th>
+                                                    <th scope="col">홍콩</th>
+                                                    <th scope="col">인도네시아</th>
+                                                    <th scope="col">일본</th>
+                                                    <th scope="col">말레이시아</th>
+                                                    <th scope="col">뉴질랜드</th>
+                                                    <th scope="col">필리핀</th>
+                                                    <th scope="col">러시아</th>
+                                                    <th scope="col">싱가포르</th>
+                                                    <th scope="col">스페인</th>
+                                                    <th scope="col">대만</th>
+                                                    <th scope="col">태국</th>
+                                                    <th scope="col">영국</th>
+                                                    <th scope="col">미국</th>
+                                                    <th scope="col">베트남</th>
+                                                    
+                                                    <th scope="col">1지역 <br /><a id="viewMoreInfo_1area" class="btn_s gray" href="#" title="1지역 국가">국가</a></th>
+                                                    <th scope="col">2지역 <br /><a id="viewMoreInfo_2area" class="btn_s gray" href="#" title="2지역 국가">국가</a></th>
+                                                    <th scope="col">3지역 <br /><a id="viewMoreInfo_3area" class="btn_s gray" href="#" title="3지역 국가">국가</a></th>
+                                                    <th scope="col">4지역 <br /><a id="viewMoreInfo_4area" class="btn_s gray" href="#" title="4지역 국가">국가</a></th>
+                                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>20,500</td>
+                                                    <td>28,500</td>
+                                                    <td>26,500</td>
+                                                    <td>20,000</td>
+                                                    <td>23,500</td>
+                                                    <td>28,000</td>
+                                                    <td>19,000</td>
+                                                    <td>15,500</td>
+                                                    <td>20,000</td>
+                                                    <td>14,000</td>
+                                                    <td>21,000</td>
+                                                    <td>15,000</td>
+                                                    <td>30,000</td>
+                                                    <td>12,500</td>
+                                                    <td>26,000</td>
+                                                    <td>15,000</td>
+                                                    <td>15,000</td>
+                                                    <td>30,500</td>
+                                                    <td>24,000</td>
+                                                    <td>15,000</td>
+                                                    
+                                                    <td>18,000</td>
+                                                    <td>18,000</td>
+                                                    <td>28,000</td>
+                                                    <td>30,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>22,500</td>
+                                                    <td>30,500</td>
+                                                    <td>28,500</td>
+                                                    <td>22,000</td>
+                                                    <td>25,500</td>
+                                                    <td>30,000</td>
+                                                    <td>21,000</td>
+                                                    <td>17,500</td>
+                                                    <td>22,000</td>
+                                                    <td>16,000</td>
+                                                    <td>23,000</td>
+                                                    <td>17,000</td>
+                                                    <td>32,000</td>
+                                                    <td>14,500</td>
+                                                    <td>28,000</td>
+                                                    <td>17,000</td>
+                                                    <td>17,000</td>
+                                                    <td>32,500</td>
+                                                    <td>26,000</td>
+                                                    <td>17,000</td>
+                                                    
+                                                    <td>20,000</td>
+                                                    <td>20,000</td>
+                                                    <td>30,000</td>
+                                                    <td>32,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>25,500</td>
+                                                    <td>33,500</td>
+                                                    <td>30,500</td>
+                                                    <td>23,500</td>
+                                                    <td>27,500</td>
+                                                    <td>32,500</td>
+                                                    <td>22,000</td>
+                                                    <td>18,500</td>
+                                                    <td>23,000</td>
+                                                    <td>17,500</td>
+                                                    <td>25,500</td>
+                                                    <td>18,000</td>
+                                                    <td>35,000</td>
+                                                    <td>16,000</td>
+                                                    <td>30,000</td>
+                                                    <td>17,500</td>
+                                                    <td>18,500</td>
+                                                    <td>34,500</td>
+                                                    <td>29,500</td>
+                                                    <td>17,500</td>
+                                                    
+                                                    <td>21,000</td>
+                                                    <td>21,500</td>
+                                                    <td>32,000</td>
+                                                    <td>35,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>28,500</td>
+                                                    <td>36,500</td>
+                                                    <td>32,500</td>
+                                                    <td>25,000</td>
+                                                    <td>29,000</td>
+                                                    <td>34,500</td>
+                                                    <td>23,000</td>
+                                                    <td>19,500</td>
+                                                    <td>24,000</td>
+                                                    <td>19,000</td>
+                                                    <td>27,500</td>
+                                                    <td>19,000</td>
+                                                    <td>38,000</td>
+                                                    <td>17,500</td>
+                                                    <td>32,000</td>
+                                                    <td>18,500</td>
+                                                    <td>19,500</td>
+                                                    <td>36,500</td>
+                                                    <td>33,000</td>
+                                                    <td>18,500</td>
+                                                    
+                                                    <td>22,000</td>
+                                                    <td>23,000</td>
+                                                    <td>34,000</td>
+                                                    <td>38,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>31,500</td>
+                                                    <td>39,500</td>
+                                                    <td>34,500</td>
+                                                    <td>26,500</td>
+                                                    <td>31,000</td>
+                                                    <td>36,500</td>
+                                                    <td>24,000</td>
+                                                    <td>21,000</td>
+                                                    <td>26,000</td>
+                                                    <td>20,500</td>
+                                                    <td>30,000</td>
+                                                    <td>20,000</td>
+                                                    <td>41,000</td>
+                                                    <td>19,000</td>
+                                                    <td>34,500</td>
+                                                    <td>19,500</td>
+                                                    <td>20,500</td>
+                                                    <td>38,500</td>
+                                                    <td>36,500</td>
+                                                    <td>19,500</td>
+                                                    
+                                                    <td>23,000</td>
+                                                    <td>24,500</td>
+                                                    <td>36,000</td>
+                                                    <td>41,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>34,500</td>
+                                                    <td>43,000</td>
+                                                    <td>36,500</td>
+                                                    <td>28,500</td>
+                                                    <td>32,500</td>
+                                                    <td>38,500</td>
+                                                    <td>25,000</td>
+                                                    <td>22,000</td>
+                                                    <td>27,000</td>
+                                                    <td>22,000</td>
+                                                    <td>32,000</td>
+                                                    <td>21,500</td>
+                                                    <td>44,000</td>
+                                                    <td>20,500</td>
+                                                    <td>36,500</td>
+                                                    <td>20,500</td>
+                                                    <td>21,500</td>
+                                                    <td>40,500</td>
+                                                    <td>40,000</td>
+                                                    <td>20,500</td>
+                                                    
+                                                    <td>24,000</td>
+                                                    <td>26,000</td>
+                                                    <td>38,000</td>
+                                                    <td>44,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>38,000</td>
+                                                    <td>46,000</td>
+                                                    <td>39,000</td>
+                                                    <td>30,000</td>
+                                                    <td>34,500</td>
+                                                    <td>40,500</td>
+                                                    <td>26,000</td>
+                                                    <td>23,000</td>
+                                                    <td>29,500</td>
+                                                    <td>23,500</td>
+                                                    <td>34,500</td>
+                                                    <td>22,500</td>
+                                                    <td>47,500</td>
+                                                    <td>22,000</td>
+                                                    <td>39,000</td>
+                                                    <td>21,000</td>
+                                                    <td>22,500</td>
+                                                    <td>42,000</td>
+                                                    <td>43,500</td>
+                                                    <td>21,000</td>
+                                                    
+                                                    <td>25,000</td>
+                                                    <td>27,500</td>
+                                                    <td>40,000</td>
+                                                    <td>47,500</td>
+                                                    
+                                                </tr>
+                                            
+                                                <tr>
+                                                    
+                                                    <td>41,000</td>
+                                                    <td>49,000</td>
+                                                    <td>41,000</td>
+                                                    <td>31,000</td>
+                                                    <td>36,000</td>
+                                                    <td>43,000</td>
+                                                    <td>27,000</td>
+                                                    <td>24,000</td>
+                                                    <td>31,500</td>
+                                                    <td>25,000</td>
+                                                    <td>37,000</td>
+                                                    <td>23,500</td>
+                                                    <td>50,500</td>
+                                                    <td>23,500</td>
+                                                    <td>41,000</td>
+                                                    <td>22,000</td>
+                                                    <td>23,500</td>
+                                                    <td>44,000</td>
+                                                    <td>47,000</td>
+                                                    <td>22,000</td>
+                                                    
+                                                    <td>26,000</td>
+                                                    <td>29,000</td>
+                                                    <td>42,000</td>
+                                                    <td>50,500</td>
+                                                    
+                                                </tr>
+                                            
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="ul_list m_b_0">
+
+                            <li class="bold">상기 국제우편 요금은 <span style="color:blue;">추가운송수수료 및 부가취급수수료가 제외된 것</span>으로 수수료 등이 포함된 예상요금은 '요금계산기' 조회 결과를 참고바랍니다.</li>
+
+                            <li>EMS방문접수신청 시 EMS방문수수료가 추가 됩니다. <br />
+                            - EMS방문수수료 : 1회 방문 1통 당 3,000원, 추가 1통 당 1,000원, 최대 5,000원 </li>
+                            <li>추가운송수수료<br/>
+                                - 항공운임 및 선편운임의 증가에 따라 항공우편물 및 선편우편물 접수 요금에 부과하는 추가운송수수료<br/>
+                                - 국가별, 우편물종별, 운송편별, 중량별 차등 금액 적용<br/>
+                            </li>
+                            <li>우편물의 실제 중량과 부피중량 중 더 높은 중량으로 우편요금이 적용됩니다.</li>
+                            <li>부피중량(Kg) : 가로(cm)X세로(cm)X높이(cm)/6,000</li>
+                            <li>적용된 중량이 국가별 제한중량 초과 시 발송 불가합니다.</li>
+                            <li>부피중량 적용 시 최대규격 이하로 제한될 수 있습니다.</li>
+                        </ul>
+                        <!-- E : 컨텐츠 -->
+                    </div>
+                    <!-- 탭 컨텐츠 끝 -->
+                </div>
+                <!-- menu1 끝 -->
+                <!-- menu2 시작 -->
+                <div class="menu_wrap">
+                    <div class="btn n2"><a href="/front.EmsDeliveryDelivery03.postal" title="프리미엄 요금표">프리미엄 요금표</a></div>
+                </div>
+                <!-- menu2 끝 -->
+                <!-- menu3 시작 -->
+                <div class="menu_wrap">
+                    <div class="btn n3"><a href="/front.EmsDeliveryDelivery071.postal" title="국제소포 요금표">국제소포 요금표</a></div>
+                </div>
+                <!-- menu3 끝 -->
+                <!-- menu4 시작 -->
+                <div class="menu_wrap">
+                    <div class="btn n4"><a href="/front.EmsDeliveryDelivery072.postal" title="국제통상 요금표">국제통상 요금표</a></div>
+                </div>
+                <!-- menu4 끝 -->
+                
+                <!-- menu5 끝 -->
+                <span class="tab_right v2" style="top: -27px;">
+                    <a id="pdfCal" class="btn_s gray" href="/upFile/guide/2026emsPrice.pdf" target="_blank" style="cursor:pointer;padding: 0px 0px 0px 5px;display: block;margin-bottom: 19px;" title="국제우편 요금표">국제우편 요금표
+                    <img title="국제우편요금표다운로드 새창열림" src="/np2assets/images/cc/down_icon.png" alt="국제우편요금표다운로드"></a>
+                    <a id="popCal" class="btn_s gray" style="cursor:pointer;padding: 0px 7px;" title="요금계산기">요금계산기</a>
+                    <!-- 오즈리포트 관련 추가  ozReportCd 값에 따라 인쇄버튼(OZ/AI/전체) 구분  시작 20240711-->
+                    
+                        <a id="goOZReport" class="btn_s gray" style="padding: 0px 6px;" href="#" title="인쇄">인쇄</a>
+                    
+                    <!-- 오즈리포트 관련 추가  ozReportCd 값에 따라 인쇄버튼(OZ/AI/전체) 구분  끝-->
+                </span>
+            </div>
+            <!-- 스크립트 탭 끝 -->
+        </div>
+    </div>
+    <!-- 컨텐츠 끝 -->
+</form>
+</div>
+<!-- 서브바디레이아웃 끝 -->
+<!-- 바텀레이아웃 시작 -->
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+//<![CDATA[
+$(document).ready(function(){
+
+	//관련사이트 이동
+	$('#btnMove').click(function(){
+		return goLinkRef();
+	});
+	//개인정보 보호 인증서 보기
+	$('#btnPims').click(function(){
+		return openPims();
+	});
+	//정보보호관리체계 인증
+	$('#btnIsms').click(function(){
+		return openIsms();
+	});
+	//개인정보보호 마크
+	$('#btnPrivacy').click(function(){
+		window.open("http://www.epost.go.kr/popup/privacymark.html", "privacymark", "height=790,width=570, menubar=no,directories=no,resizable=no,status=no,scrollbars=yes");
+	});
+	//한국정보인증보안 마크 -> DigiCert
+	$('#btnSsl').click(function(){
+		return openSsl();
+	});
+	//정보보호 및 개인정보보호 관리체계 인증서
+	$('#btnIsmsp').click(function(){
+		return openIsmsp();
+	});
+	
+});
+
+$(document).bind('keypress', function(e) {
+	if(e.which == 13 && e.shiftKey) {
+		  return popupChatTalk();
+	}
+})
+
+function openIsms(){
+    var topSize = screen.height/2 - 360;
+    var leftSize = screen.width/2 - 260;
+    window.open("http://www.epost.go.kr/popup/ismsmark.html", "ismsmark", "height=720,width=520,top="+topSize+",letf="+leftSize+", menubar=no,directories=no,resizable=no,status=no,scrollbars=yes");
+}
+
+function openPims(){
+    var topSize = screen.height/2 - 360;
+    var leftSize = screen.width/2 - 260;
+    window.open("http://www.epost.go.kr/popup/pimsmark.html", "pimsmark", "height=720,width=520,top="+topSize+",letf="+leftSize+", menubar=no,directories=no,resizable=no,status=no,scrollbars=yes");
+}
+
+function openSsl(){
+    var topSize = screen.height/2 - 400;
+    var leftSize = screen.width/2 - 272;
+    window.open("https://seal.digicert.com/seals/popup/?tag=1ejT6w00&url=" + location.hostname + "&lang=ko", "sslmark", "height=900,width=900,"+topSize+",letf="+leftSize+" menubar=no,directories=no,resizable=no,status=no,scrollbars=yes");
+}
+
+function openIsmsp(){
+    var topSize = screen.height/2 - 360;
+    var leftSize = screen.width/2 - 260;
+    
+        
+    
+}
+
+
+
+/**인증서 링크 모음**/
+function cert_status(code, url) {
+        if (code==1) {
+            window.open(url, "cert_status1","height=600,width=570, menubar=no,directories=no,resizable=no,status=no,scrollbars=yes");
+        } else if (code==2) {
+            window.open(url, "cert_status2","height=800,width=570, menubar=no,directories=no,resizable=no,status=no,scrollbars=yes");
+        } else if (code==3) {
+            window.open(url,"iafewin","topmargin=0 marginleft=0 marginwidth=0 marginheight=0 width=365 height=610");
+        } else if (code==4) {
+            var v_top = (screen.height - 790)/2;
+            var v_left = (screen.width - 570)/2;
+        	window.open(url,"privacywin","width=570,height=790,toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=yes,top=" + v_top + ",left=" + v_left);
+        }
+        return false;
+}
+
+function goLinkRef(){
+
+        var frm = document.getElementById("linkMoveFrm");
+        var ref = document.getElementById("linkselect").value;
+
+        if( ref == 1 ) {
+            frm.action = "https://www.koreapost.go.kr/";
+        }else if( ref == 2 ) {
+            frm.action = "https://www.koreapost.go.kr/se/";
+        }else if( ref == 3 ) {
+            frm.action = "https://www.koreapost.go.kr/bs/";
+        }else if( ref == 4 ) {
+            frm.action = "https://www.koreapost.go.kr/kw/";
+        }else if( ref == 5 ) {
+            frm.action = "https://www.koreapost.go.kr/kb/";
+        }else if( ref == 6 ) {
+            frm.action = "https://www.koreapost.go.kr/jn/";
+        }else if( ref == 7) {
+            frm.action = "https://www.koreapost.go.kr/jb/";
+        }else if( ref == 8 ) {
+            frm.action = "https://www.koreapost.go.kr/cc/";
+        }else if( ref == 9 ) {
+            frm.action = "https://www.koreapost.go.kr/jj/";
+        }else if( ref == 10 ) {
+            frm.action = "https://www.koreapost.go.kr/postmuseum";
+        }else if( ref == 11 ) {
+            frm.action = "https://www.posa.or.kr/";
+	    }else if( ref == 12 ) {
+	      	frm.action = "https://kpds.koreapost.go.kr/";
+	    }else if( ref == 13 ) {
+	      frm.action = "https://kpoti.koreapost.go.kr/";
+	    }else if( ref == 14 ) {
+	      frm.action = "https://jodal.koreapost.go.kr/";
+	    }else if( ref == 15 ) {
+	      frm.action = "https://www.msit.go.kr/";
+	    }else if( ref == 16 ) {
+        frm.action = "https://www.koreapost.go.kr/gi/";
+	    }else if( ref == 17 ) {
+            frm.action = "https://stamp.epost.go.kr/";
+      }
+
+       if( ref == 0 ) {
+         frm.action = "";
+         return false;
+        }
+
+       frm.submit();
+
+       //return true;
+}
+//]]>
+
+function popupChatTalk(){
+	
+	window.open('https://posa.messaging.kr:13001/?partitionId=posa&appChannelId=pc&c_inflow=site','popChatTalk','toolbar=no,scrollbars=no,resizable=yes,top=0,left=0,width=500,height=800');
+	
+	return false;
+}
+</script>
+  <div id="bottom_layout">
+	<div class="bottom_wrap">
+		<div class="btn_wrap">
+			<ul class="btn">
+				<li class="n1"><a href="http://www.epost.go.kr/comm/intro/introepost.jsp" title="인터넷우체국소개">인터넷우체국소개</a></li>
+				<li><a href="#" onclick="window.open('http://www.epost.go.kr/comm/etc/usefulGuide.jsp','usefulGuide','width=1100, height=410','scrollbar=no', 'resizable=no'); return false" target="_blank" title="전국 우체국 이용안내 - 새창열림">전국 우체국 이용안내</a></li>
+				<li class="n3"><a href="http://www.epost.go.kr/affair/notice/cbfyb004k01.jsp" target="_top" title="이용약관">이용약관</a></li>
+				<li class="n4"><a href="http://www.epost.go.kr/affair/notice/cbfyb005k01.jsp" style="text-decoration: underline; text-underline-offset: 6px;"  target="_top" class="blue" title="개인정보처리방침">개인정보처리방침</a></li>
+				<li class="n5"><a href="http://www.epost.go.kr/affair/notice/cbfyb008k01.jsp" target="_top" title="웹접근성정책">웹접근성정책</a></li>
+			</ul>
+			<div class="etc_site">
+			<form name="linkselectFrm" id="linkselectFrm" method="get" action="https://www.epost.go.kr/main/linkRedirect.jsp" onsubmit="return goLinkRef()" target="_blank" class="newfootlink">
+				<select name="linkselect" id="linkselect" title="관련사이트">
+					 <option value="0" selected="selected">관련사이트</option>
+                        <option value="15">과학기술정보통신부</option>
+                        <option value="1">우정사업본부</option>
+                        <option value="2">서울지방우정청</option>
+                        <option value="16">경인지방우정청 </option>
+                        <option value="3">부산지방우정청</option>
+                        <option value="8">충청지방우정청</option>
+                        <option value="6">전남지방우정청</option>
+                        <option value="5">경북지방우정청</option>
+                        <option value="7">전북지방우정청</option>
+                        <option value="4">강원지방우정청</option>
+                        <option value="9">제주지방우정청</option>
+                        <option value="13">우정공무원교육원</option>
+                        <option value="12">우정정보관리원</option>
+                        <option value="14">우정사업조달센터</option>
+                        <option value="10">사이버우정박물관</option>
+                        <option value="17">한국우표포털서비스</option>
+                        <option value="11">한국우편사업진흥원</option>
+				</select>
+				<label class="skip" for="linkselect" >관련사이트</label>
+				<a href="#" id="btnMove" title="새창열림">이동</a>
+				</form>
+				<form name="linkMoveFrm" id="linkMoveFrm" method="get" action="https://www.koreapost.go.kr/" target="_blank">
+				</form>
+			</div>
+		</div>
+		<div class="chat_floating" style="position: fixed; bottom: 10px; right: 10px; z-index: 999;" >
+			
+			<ul style="line-height: 0px;">
+				<li style="margin-bottom:10px;">
+					<a href="#" title="새창으로 열림">
+						<img src="http://www.epost.go.kr/images/pc_main_all2.gif" alt="채팅상담" title="채팅상담" onclick="return popupChatTalk()" style="width:80px;"/>
+					</a>
+				</li>
+				<li>
+					Shift + Enter
+				</li>
+			</ul>
+		</div>
+	</div>
+		
+	<div class="add_wrap">
+		<address>
+			우편고객센터 :1588-1300(발신자부담) &#160; | &#160; 이메일 : help@posa.or.kr<br/>
+			<!-- <img style="margin-top:4px" src="/np2assets/images/e1/logo_bottom.png" alt="우정사업본부 로고"/> &#160; --> <!-- 인터넷우체국 국장(대표) : -->
+			58323 전남광주통합특별시 나주시 정보화길 1 (빛가람동) &#160; | &#160; 사업자등록번호 : 206-83-02050 (정희영) <br/>
+			Copyright(c) 2016. ePOST all rights reserved.<br />
+		</address>
+		<ul class="mark">
+			
+			<li class="n2">
+				<a href="javascript:void(0);" id="btnSsl" title="DigiCert 팝업열림">
+					<img src="http://www.epost.go.kr/images/main/digicert_logo.png" alt="DigiCert 로고" style="height: 60px;">
+				</a>
+			</li>
+			
+		</ul>
+	</div>
+</div>
+<div id="flashbody" style="display:none;"></div>
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+var _NGUL = "wcs.naver.net/wcslog.js";
+if(location.protocol=="https:"){var nUrl="https://"+_NGUL;}else{var nUrl="http://"+_NGUL;}
+
+//]]>
+</script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_f96b42ead65";
+if (!_nasa) var _nasa={};
+wcs.inflow("epost.go.kr");
+wcs_do(_nasa);
+</script>
+
+
+
+
+<!-- 바텀레이아웃 끝 -->
+</body>
+</html>
+
+
