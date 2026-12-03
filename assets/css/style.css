@@ -140,6 +140,7 @@ ul, ol { padding: 0; list-style: none; }
 .table-scroll .table th:first-child, .table-scroll .table td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line); }
 .table-scroll .table th:first-child { background: var(--tint); }
 .table-scroll .table td:first-child { background: #fff; }
+.rate-empty { margin: 0; padding: 22px 20px; border: 1px dashed var(--line); border-radius: 12px; background: #fff; color: var(--muted); font-size: 14px; }
 .table tr:last-child td { border-bottom: 0; }
 .table--center th:not(:first-child), .table--center td:not(:first-child) { text-align: center; }
 .table .placeholder { color: #9FB4CF; }

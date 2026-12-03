@@ -17,6 +17,11 @@
     if (!rows || !rows.length) { el.innerHTML = '<p class="note">표시할 데이터가 없습니다.</p>'; return; }
     var head = rows[0];
     var body = rows.slice(1).filter(function (r) { return r && r.some(function (c) { return c !== undefined && c !== null && c !== ''; }); });
+    /* 숫자가 아직 없는 시트(머리글만 있음)는 '-' 표 대신 안내 문구 */
+    var empty = el.getAttribute('data-empty');
+    if (empty && !body.some(function (r) { return r.slice(1).some(function (c) { return c !== undefined && c !== null && c !== ''; }); })) {
+      el.innerHTML = '<p class="rate-empty">' + empty + '</p>'; return;
+    }
     var center = el.getAttribute('data-align') === 'center';
     var id = el.getAttribute('data-table-id');
     var html = '<div class="table-scroll"><table class="table' + (center ? ' table--center' : '') + '"' + (id ? ' id="' + id + '"' : '') + '><thead><tr>';
@@ -35,7 +40,7 @@
     (scope || containers).forEach(function (el) {
       var name = el.getAttribute('data-sheet');
       var ws = wb.Sheets[name];
-      if (!ws) { el.innerHTML = '<p class="note">엑셀 파일에 "' + name + '" 시트가 없습니다.</p>'; return; }
+      if (!ws) { el.innerHTML = el.getAttribute('data-empty') ? '<p class="rate-empty">' + el.getAttribute('data-empty') + '</p>' : '<p class="note">엑셀 파일에 "' + name + '" 시트가 없습니다.</p>'; return; }
       render(el, XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' }));
     });
     var stamp = document.getElementById('rates-updated');
