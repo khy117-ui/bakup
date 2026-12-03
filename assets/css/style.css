@@ -136,6 +136,10 @@ ul, ol { padding: 0; list-style: none; }
 .table td { padding: 12px 14px; font-size: 13.5px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--font-en); line-height: 1.5; }
 .table th:first-child, .table td:first-child { text-align: left; font-family: var(--font-sans); }
 .table td:first-child { font-weight: 700; }
+/* 열이 많은 요금표: 옆으로 밀어도 첫 칸(중량 · 국가)은 고정 */
+.table-scroll .table th:first-child, .table-scroll .table td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line); }
+.table-scroll .table th:first-child { background: var(--tint); }
+.table-scroll .table td:first-child { background: #fff; }
 .table tr:last-child td { border-bottom: 0; }
 .table--center th:not(:first-child), .table--center td:not(:first-child) { text-align: center; }
 .table .placeholder { color: #9FB4CF; }
