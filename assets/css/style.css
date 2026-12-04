@@ -389,6 +389,7 @@ ul, ol { padding: 0; list-style: none; }
 .site-footer .social { display: flex; gap: 10px; margin-left: auto; }
 .site-footer .social a { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; color: var(--muted); }
 .site-footer .social svg { width: 16px; height: 16px; }
+.site-footer .social a:hover { color: var(--blue); border-color: var(--blue); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
