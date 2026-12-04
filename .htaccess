@@ -12,8 +12,15 @@ Options -Indexes
   # 옛 화면 주소(.asp)는 새 홈페이지 첫 화면으로 — 같은 이름의 화면이 없습니다
   RewriteCond %{HTTP_HOST} ^(www\.)?postgood\.co\.kr$ [NC]
   RewriteRule \.asp$ https://good-post.co.kr/ [R=301,L]
-  # 그 밖에는 같은 경로 그대로
+  # 새 사이트에 같은 파일이 있으면 같은 경로로
   RewriteCond %{HTTP_HOST} ^(www\.)?postgood\.co\.kr$ [NC]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(.*)$ https://good-post.co.kr/$1 [R=301,L]
+  # 옛 사이트에만 있던 주소(/service 등)는 404 대신 새 홈페이지 첫 화면으로
+  RewriteCond %{HTTP_HOST} ^(www\.)?postgood\.co\.kr$ [NC]
+  RewriteRule ^ https://good-post.co.kr/ [R=301,L]
+  # www.good-post.co.kr → good-post.co.kr 로 하나로 (검색엔진 중복 방지)
+  RewriteCond %{HTTP_HOST} ^www\.good-post\.co\.kr$ [NC]
   RewriteRule ^(.*)$ https://good-post.co.kr/$1 [R=301,L]
 </IfModule>
 

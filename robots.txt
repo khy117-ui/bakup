@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /erp/
+Disallow: /api/
+
+Sitemap: https://good-post.co.kr/sitemap.xml
