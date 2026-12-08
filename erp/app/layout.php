@@ -50,6 +50,7 @@ function layout_head(string $title, string $active): void
             ['cash_out', '출금 등록', true],
             ['cash_list', '입출금 내역', true],
             ['receipts', '입금확인서', true],
+            ['web_payments', '홈페이지 카드결제', true],
             ['receivables', '미수금 관리', true],
             ['ledger', '거래처별 원장', true],
             ['opening_balances', '기초잔액 관리', true],

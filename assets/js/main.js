@@ -41,20 +41,6 @@
     volForm.addEventListener('reset', function () { setTimeout(function () { out.textContent = '0.00'; }, 0); });
   }
 
-  /* 해외운송비 결제 합계 */
-  var payForm = document.getElementById('pay-form');
-  if (payForm) {
-    var total = document.getElementById('pay-total');
-    var sum = function () {
-      var t = 0;
-      payForm.querySelectorAll('input[data-price]').forEach(function (input) {
-        t += (parseInt(input.value, 10) || 0) * parseInt(input.getAttribute('data-price'), 10);
-      });
-      total.textContent = t.toLocaleString('ko-KR') + ' 원';
-    };
-    payForm.addEventListener('input', sum);
-    sum();
-  }
 
   /* 국제특송지역표 검색 (표는 rates.js 가 엑셀에서 그린 뒤 채워짐) */
   var zoneInput = document.getElementById('zone-search');

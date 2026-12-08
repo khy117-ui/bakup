@@ -34,6 +34,7 @@ $routes = [
     'statements'   => 'statements.php',
     'statement_print'=> 'statement_print.php',
     'receipts'     => 'receipts.php',
+    'web_payments' => 'web_payments.php',
     'receipt_print'=> 'receipt_print.php',
     'awb_list'     => 'awb_list.php',
     'awb_label'    => 'awb_label.php',

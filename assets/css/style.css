@@ -389,6 +389,14 @@ ul, ol { padding: 0; list-style: none; }
 .site-footer .social { display: flex; gap: 10px; margin-left: auto; }
 .site-footer .social a { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; color: var(--muted); }
 .site-footer .social svg { width: 16px; height: 16px; }
+.pay-done { display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; margin: 20px 0 0; font-size: 15px; }
+.pay-done dt { color: var(--muted); }
+.pay-done dd { margin: 0; font-weight: 600; }
+#pay-form .pay-total { margin-top: 4px; }
+#pay-form .pay-total { flex-wrap: wrap; gap: 6px 14px; }
+#pay-form .pay-total .muted { white-space: nowrap; }
+#pay-form .pay-total .value { white-space: nowrap; }
+@media (max-width: 520px) { #pay-form .pay-total .value { font-size: 26px; } #pay-form .pay-total .btn { width: 100%; justify-content: center; margin-left: 0; } }
 .site-footer .social a:hover { color: var(--blue); border-color: var(--blue); }
 
 /* ---------- Responsive ---------- */

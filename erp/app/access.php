@@ -65,6 +65,7 @@ const ROUTE_PERMS = [
     'cash_out'         => ['CASH_WRITE', 'CASH_WRITE'],
     'cash_list'        => ['CASH_VIEW', 'CASH_CANCEL'],
     'receipts'         => ['CASH_VIEW', 'CASH_WRITE'],    // 입금확인서 발행 · 재발행
+    'web_payments'     => ['CASH_VIEW', 'CASH_VIEW'],     // 홈페이지 토스페이먼츠 카드결제 (읽기 전용)
     'receipt_print'    => ['CASH_VIEW', 'CASH_VIEW'],
     'receivables'      => ['CASH_VIEW', 'CASH_VIEW'],
     'ledger'           => ['LEDGER_VIEW', 'LEDGER_VIEW'],
