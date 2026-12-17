@@ -527,3 +527,31 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 360px) {
   .tool-card__tabs button svg { display: none; }
 }
+/* Family site */
+.family-bar { background: var(--navy-2); color: var(--on-navy); font-size: 13px; }
+.family-bar .container { display: flex; align-items: center; justify-content: flex-end; gap: 22px; height: 36px; }
+.family-bar__label { font-family: var(--font-en); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--sky); }
+.family-bar a { color: var(--on-navy); white-space: nowrap; }
+.family-bar a b { color: #fff; font-weight: 700; margin-left: 4px; }
+.family-bar a:hover, .family-bar a:hover b { color: var(--sky); }
+.family { padding: 36px 0 0; }
+.family__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.family-card { display: flex; align-items: center; gap: 18px; padding: 22px 26px; border-radius: var(--radius); color: #fff; transition: transform .2s, box-shadow .2s; }
+.family-card:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,42,91,.18); }
+.family-card--media { background: linear-gradient(120deg, #0B2A5B, #1B56B8); }
+.family-card--camp { background: linear-gradient(120deg, #23412B, #4C7A3A); }
+.family-card .icon-circle { width: 56px; height: 56px; flex: none; background: rgba(255,255,255,.14); color: #fff; }
+.family-card__txt { flex: 1; display: flex; flex-direction: column; line-height: 1.45; }
+.family-card__txt small { font-family: var(--font-en); font-weight: 700; font-size: 12px; letter-spacing: 1.5px; opacity: .75; }
+.family-card__txt strong { font-size: 22px; font-weight: 900; }
+.family-card__txt span { font-size: 14px; opacity: .85; }
+.family-card__go { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 9px 16px; border-radius: 999px; background: #fff; color: var(--navy); font-family: var(--font-en); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.family-card--camp .family-card__go { color: #23412B; }
+@media (max-width: 900px) {
+  .family-bar .container { justify-content: center; gap: 14px; font-size: 12px; }
+  .family-bar__label { display: none; }
+  .family__grid { grid-template-columns: 1fr; gap: 12px; }
+  .family-card { padding: 18px; gap: 14px; flex-wrap: wrap; }
+  .family-card__txt strong { font-size: 19px; }
+  .family-card__go { width: 100%; justify-content: center; }
+}
