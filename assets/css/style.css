@@ -555,3 +555,44 @@ ul, ol { padding: 0; list-style: none; }
   .family-card__txt strong { font-size: 19px; }
   .family-card__go { width: 100%; justify-content: center; }
 }
+/* Route (country) pages */
+.page-head__lead { position: relative; margin-top: 10px; font-size: 17px; color: var(--on-navy); max-width: 620px; }
+.route-intro { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+.route-svcs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.route-svc { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+.route-svc:hover { border-color: var(--blue); box-shadow: 0 10px 24px rgba(11,42,91,.08); color: var(--ink); }
+.route-svc__ic { width: 48px; height: 48px; border-radius: 999px; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.route-svc strong { font-size: 17px; font-weight: 900; color: var(--navy); }
+.route-svc p { margin: 0; font-size: 14px; color: var(--muted); }
+.route-small { margin-top: 10px; font-size: 13px; }
+.faq-list { display: grid; gap: 12px; }
+.faq { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 52px 18px 22px; font-weight: 700; color: var(--navy); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; font-family: var(--font-en); color: var(--blue); margin-right: 10px; }
+.faq summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--muted); }
+.faq[open] summary::after { content: "\2212"; }
+.faq p { margin: 0; padding: 0 22px 20px 46px; color: var(--body); font-size: 15px; }
+/* Home: main routes */
+.routes-home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.route-card { position: relative; overflow: hidden; border-radius: var(--radius); min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff; background: var(--navy); }
+.route-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.route-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,26,54,.05) 0%, rgba(7,26,54,.6) 45%, rgba(7,26,54,.92) 100%); }
+.route-card > span { position: relative; z-index: 1; }
+.route-card small { display: block; font-family: var(--font-en); font-weight: 700; font-size: 12px; letter-spacing: 1.5px; color: var(--sky); }
+.route-card strong { display: block; font-size: 24px; font-weight: 900; }
+.route-card em { display: block; font-style: normal; font-size: 14px; color: #DCE6F5; }
+.route-card:hover { color: #fff; }
+.route-card:hover img { transform: scale(1.05); }
+.route-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+@media (max-width: 900px) {
+  .route-intro { grid-template-columns: 1fr; gap: 16px; }
+  .route-svcs { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .route-svc { padding: 16px; }
+  .page-head__lead { font-size: 14px; }
+  .routes-home { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .route-card { min-height: 140px; padding: 16px; }
+  .route-card strong { font-size: 19px; }
+  .faq summary { padding: 16px 44px 16px 16px; }
+  .faq p { padding: 0 16px 16px 16px; }
+}
