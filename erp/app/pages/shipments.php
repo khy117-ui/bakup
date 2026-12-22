@@ -1,5 +1,6 @@
 <?php
 require_once APP_DIR . '/layout.php';
+require_once APP_DIR . '/quickpay.php';
 
 $eid  = entity_id();
 $err  = '';
@@ -61,13 +62,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('act') === 'delete') {
     }
 }
 
+// 미수금 — 금액을 누르면 그 자리에서 입금 처리 (매출통계 · 입금등록과 같은 기록을 남깁니다)
+$canPay = can('CASH_WRITE') && route_can_edit('shipments');
+$canDue = $canPay || can('CASH_VIEW');
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('act') === 'quick_pay') {
+    csrf_check();
+    $err = quick_pay_run('매출전표', $canPay);
+}
+
 $kw   = query('kw');
 $from = query('from');
 $to   = query('to');
 // 상태 — unbilled 는 대시보드 '미청구 전표' 와 같은 조건 (임시 · 확정)
 $STATUS = ['unbilled' => ['DRAFT', 'CONFIRMED'], 'BILLED' => ['BILLED'], 'PAID' => ['PAID'],
            'CANCELLED' => ['CANCELLED']];
-$status = array_key_exists(query('status'), $STATUS) ? query('status') : '';
+$status = array_key_exists(query('status'), $STATUS) || ($canDue && query('status') === 'unpaid') ? query('status') : '';
 $dest   = trim(query('dest'));   // 도착지 — 검색칸에 적거나, 도착지 관리에서 '전표 수' 를 누르면
 $carrierQ = (int)query('carrier', '0');   // 운송사
 $carrierList = db()->query('SELECT id, code, name, is_active FROM carriers
@@ -121,7 +130,9 @@ if ($carrierQ > 0) {
     $where[] = 's.carrier_id = ?';
     $params[] = $carrierQ;
 }
-if ($status !== '') {
+if ($status === 'unpaid') {
+    $where[] = qp_unpaid_where();   // 미수금이 남은 전표만
+} elseif ($status !== '') {
     $where[] = 's.status IN (' . implode(',', array_fill(0, count($STATUS[$status]), '?')) . ')';
     array_push($params, ...$STATUS[$status]);
 }
@@ -178,6 +189,8 @@ $st = db()->prepare("SELECT COUNT(*) FROM shipments s JOIN companies c ON c.id =
 $st->execute($params);
 $total = (int)$st->fetchColumn();
 
+$paidSql = qp_paid_sql();
+$dueSql  = qp_due_sql('t.grand_total', 'a.paid');
 $st = db()->prepare(
     "SELECT s.id, s.awb_no, s.voucher_date, s.trade_type, s.status, s.charge_weight,
             s.company_id, c.name_ko, ca.code AS carrier, s.dest_city,
@@ -186,12 +199,14 @@ $st = db()->prepare(
             COALESCE(t.zero_supply,0) AS zero_supply,
             COALESCE(t.taxable_supply,0) AS taxable_supply,
             COALESCE(t.tax_total,0) AS tax_total,
-            COALESCE(t.grand_total,0) AS grand_total
+            COALESCE(t.grand_total,0) AS grand_total,
+            $dueSql AS due
        FROM shipments s
        JOIN companies c  ON c.id = s.company_id
        JOIN carriers  ca ON ca.id = s.carrier_id
        LEFT JOIN shipments_legacy_extra lx ON lx.shipment_id = s.id
        LEFT JOIN v_shipment_totals t ON t.shipment_id = s.id
+       LEFT JOIN ($paidSql) a ON a.shipment_id = s.id
       WHERE $w
       ORDER BY s.voucher_date DESC, s.id DESC
       LIMIT $per OFFSET $off");
@@ -199,12 +214,14 @@ $st->execute($params);
 $rows = $st->fetchAll();
 
 $st = db()->prepare(
-    "SELECT COALESCE(SUM(t.supply_total),0) AS supply, COALESCE(SUM(t.tax_total),0) AS tax
+    "SELECT COALESCE(SUM(t.supply_total),0) AS supply, COALESCE(SUM(t.tax_total),0) AS tax,
+            COALESCE(SUM($dueSql),0) AS due
        FROM shipments s JOIN companies c ON c.id = s.company_id
        LEFT JOIN v_shipment_totals t ON t.shipment_id = s.id
+       LEFT JOIN ($paidSql) a ON a.shipment_id = s.id
       WHERE $w");
 $st->execute($params);
-$sum = $st->fetch() ?: ['supply'=>0,'tax'=>0];
+$sum = $st->fetch() ?: ['supply'=>0,'tax'=>0,'due'=>0];
 
 // 청구 권한이 있으면 목록에서 골라 바로 청구서를 만듭니다 (billing 의 create_quick — 거래처별로 한 장씩)
 $canBill = route_can_edit('billing');
@@ -281,6 +298,7 @@ layout_head('매출전표', 'shipments');
         <option value="">전체</option>
         <option value="unbilled"<?= $status==='unbilled'?' selected':'' ?>>미청구</option>
         <option value="BILLED"<?= $status==='BILLED'?' selected':'' ?>>청구</option>
+        <?php if ($canDue): ?><option value="unpaid"<?= $status==='unpaid'?' selected':'' ?>>미수금 있음</option><?php endif; ?>
         <option value="PAID"<?= $status==='PAID'?' selected':'' ?>>입금</option>
         <option value="CANCELLED"<?= $status==='CANCELLED'?' selected':'' ?>>취소</option>
       </select></div>
@@ -311,6 +329,14 @@ layout_head('매출전표', 'shipments');
   <div class="kpi"><div class="lab">전표 건수</div>
     <div class="val tnum"><?= money($total) ?></div>
     <div class="sub">조건에 맞는 전표</div></div>
+  <?php if ($canDue):
+    $dueUrl = '?' . http_build_query(array_filter(['p' => 'shipments', 'company' => $companyId ?: '', 'kw' => $kw,
+        'from' => $from, 'to' => $to, 'dest' => $dest, 'carrier' => $carrierQ ?: '', 'status' => 'unpaid'],
+        fn($v) => $v !== '')); ?>
+  <div class="kpi"><div class="lab">미수금</div>
+    <div class="val tnum"><a href="<?= h($dueUrl) ?>" style="color:var(--err-fg)"><?= money($sum['due']) ?></a></div>
+    <div class="sub">누르면 미수금 있는 전표만<?= ar_cutover() !== null ? ' · ' . h((string)ar_cutover()) . ' 이후 기준' : '' ?></div></div>
+  <?php endif; ?>
 </div>
 
 <div class="card">
@@ -337,6 +363,7 @@ layout_head('매출전표', 'shipments');
       <th class="c" style="width:60px">구분</th><th class="r" style="width:75px">중량</th>
       <th class="r" style="width:105px">영세</th><th class="r" style="width:105px">과세</th>
       <th class="r" style="width:90px">VAT</th><th class="r" style="width:110px">합계</th>
+      <?php if ($canDue): ?><th class="r" style="width:115px">미수금</th><?php endif; ?>
       <th class="c" style="width:85px">상태</th>
       <th class="c" style="width:60px"></th>
     </tr></thead>
@@ -362,6 +389,11 @@ layout_head('매출전표', 'shipments');
         <td class="r tnum"><?= money($r['taxable_supply']) ?></td>
         <td class="r tnum"><?= money($r['tax_total']) ?></td>
         <td class="r tnum" style="font-weight:700"><?= money($r['grand_total']) ?></td>
+        <?php if ($canDue): $due = (float)$r['due']; ?>
+        <td class="r tnum"><?php if ($due > 0.001): ?><?= $canPay ? qp_button($r, $due)
+              : '<span style="color:var(--err-fg);font-weight:700">' . money($due) . '</span>' ?><?php
+            else: ?><span style="color:var(--ink3)"><?= money($due) ?></span><?php endif; ?></td>
+        <?php endif; ?>
         <?php [$sl, $sc] = shipment_status_badge((string)$r['status']); ?>
         <td class="c"><span class="badge <?= $sc ?>"><?= h($sl) ?></span></td>
         <td class="c" style="white-space:nowrap"><a class="btn sm" href="?p=shipment_form&amp;id=<?= (int)$r['id'] ?>">보기</a>
@@ -426,4 +458,5 @@ document.querySelectorAll('.ship-del').forEach(function (b) {
 });
 </script>
 <?php endif; ?>
+<?php if ($canPay) { quick_pay_dialog(qp_accounts($eid)); } ?>
 <?php layout_foot();
