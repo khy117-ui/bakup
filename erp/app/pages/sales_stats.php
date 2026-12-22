@@ -1,10 +1,11 @@
 <?php
 require_once APP_DIR . '/layout.php';
+require_once APP_DIR . '/quickpay.php';
 
 /**
  * 매출통계.
  *   · 업체별 / 월별 합계. 금액을 누르면 그 묶음의 전표 목록(view=list)이 나옵니다.
- *   · 전표 목록에서 합계를 누르면 그 자리에서 입금완료 처리 — 입금등록과 똑같이
+ *   · 전표 목록에서 미수금을 누르면 그 자리에서 입금완료 처리 — 입금등록과 똑같이
  *     입금(financial_transactions IN) + 배분(payment_allocations)을 남깁니다.
  *     그래서 미수금 · 거래처원장 · 청구서 수금액이 같이 맞습니다. 취소는 입출금 내역에서 역분개.
  */
@@ -57,111 +58,11 @@ $cutover = ar_cutover();
 // ================================================================ 입금완료 처리
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('act') === 'quick_pay') {
     csrf_check();
-    $ids    = array_values(array_unique(array_filter(array_map('intval', (array)($_POST['sid'] ?? [])))));
-    $date   = post('txn_date', date('Y-m-d'));
-    $acctId = (int)post('to_account_id');
-    $method = in_array(post('method'), ['TRANSFER', 'CASH', 'CARD', 'NOTE', 'PG'], true) ? post('method') : 'TRANSFER';
-    $custom = trim(str_replace(',', '', post('amount')));   // 한 건일 때만 — 부분 입금
-    if (!$canPay) {
-        $err = '입금 등록 권한이 없습니다.';
-    } elseif (!$ids) {
-        $err = '입금 처리할 전표를 고르세요.';
-    } elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
-        $err = '입금일자를 확인하세요.';
-    } elseif ($custom !== '' && (count($ids) !== 1 || !is_numeric($custom) || (float)$custom <= 0)) {
-        $err = '입금액은 전표 한 건일 때만 따로 적을 수 있습니다 (0 보다 커야 함).';
-    } else {
-        $pdo = db();
-        try {
-            $pdo->beginTransaction();
-            $ph = implode(',', array_fill(0, count($ids), '?'));
-            $st = $pdo->prepare(
-                "SELECT s.id, s.business_entity_id, s.company_id, s.awb_no, s.voucher_date, s.status,
-                        c.name_ko,
-                        COALESCE((SELECT SUM(ch.total_amount) FROM shipment_charges ch WHERE ch.shipment_id = s.id), 0) AS grand,
-                        COALESCE((SELECT SUM(pa.amount) FROM payment_allocations pa
-                                   JOIN financial_transactions f ON f.id = pa.transaction_id
-                                    AND f.status = 'CONFIRMED' AND f.txn_type = 'IN'
-                                  WHERE pa.shipment_id = s.id), 0) AS paid
-                   FROM shipments s JOIN companies c ON c.id = s.company_id
-                  WHERE s.id IN ($ph) AND s.deleted_at IS NULL
-                  FOR UPDATE");
-            $st->execute($ids);
-            $groups = [];
-            $skipped = [];
-            foreach ($st->fetchAll() as $r) {
-                $bal = (float)$r['grand'] - (float)$r['paid'];
-                if ($r['status'] === 'CANCELLED') {
-                    $skipped[] = $r['awb_no'] . '(취소된 전표)';
-                } elseif ($cutover !== null && $r['voucher_date'] < $cutover) {
-                    $skipped[] = $r['awb_no'] . '(전환일 이전 — 기초잔액에서 처리)';
-                } elseif ($bal <= 0.001) {
-                    $skipped[] = $r['awb_no'] . '(이미 입금완료)';
-                } else {
-                    $amt = $custom !== '' ? min((float)$custom, $bal) : $bal;
-                    $k = $r['business_entity_id'] . ':' . $r['company_id'];
-                    $groups[$k]['ent']  = (int)$r['business_entity_id'];
-                    $groups[$k]['comp'] = (int)$r['company_id'];
-                    $groups[$k]['name'] = $r['name_ko'];
-                    $groups[$k]['lines'][] = [(int)$r['id'], $amt, $r['awb_no']];
-                }
-            }
-            if (!$groups) {
-                throw new RuntimeException('입금 처리할 전표가 없습니다. ' . implode(', ', $skipped));
-            }
-            // 거래처(사업자)마다 입금 한 건 — 입금등록 화면과 같은 모양으로 남깁니다
-            $made = [];
-            foreach ($groups as $g) {
-                if ($acctId > 0) {
-                    $chk = $pdo->prepare('SELECT COUNT(*) FROM business_bank_accounts
-                                           WHERE id = ? AND business_entity_id = ? AND is_active = 1');
-                    $chk->execute([$acctId, $g['ent']]);
-                    if ((int)$chk->fetchColumn() === 0) {
-                        throw new RuntimeException('고른 계좌가 이 전표의 사업자 계좌가 아닙니다.');
-                    }
-                }
-                $sum = 0.0;
-                foreach ($g['lines'] as $l) { $sum += $l[1]; }
-                $no = next_doc_no('CASH_IN', entity_code($g['ent']) . '-R-', '-', $g['ent']);
-                $pdo->prepare(
-                    "INSERT INTO financial_transactions
-                       (business_entity_id, doc_no, txn_type, txn_date, company_id, counterparty,
-                        to_account_id, method, supply_amount, tax_type, vat_amount, amount,
-                        alloc_amount, summary, status, created_by)
-                     VALUES (?,?,'IN',?,?,?,?,?,?,'ZERO',0,?,?,?,'CONFIRMED',?)")
-                    ->execute([$g['ent'], $no, $date, $g['comp'], $g['name'], $acctId ?: null, $method,
-                               $sum, $sum, $sum, '매출통계에서 입금완료 처리 · 전표 ' . count($g['lines']) . '건',
-                               $_SESSION['admin_id'] ?? null]);
-                $txnId = (int)$pdo->lastInsertId();
-                $ins = $pdo->prepare('INSERT INTO payment_allocations
-                                        (transaction_id, line_no, shipment_id, amount, created_by)
-                                      VALUES (?,?,?,?,?)');
-                $n = 0;
-                foreach ($g['lines'] as [$sid, $amt]) {
-                    $ins->execute([$txnId, ++$n, $sid, $amt, $_SESSION['admin_id'] ?? null]);
-                }
-                fin_resync_invoices($txnId);
-                fin_audit($txnId, 'CREATE', null, null, money($sum) . '원 · 배분 ' . $n . '건 (매출통계)');
-                log_action('입출금', 'CREATE', 'financial_transactions', $txnId, $no, null,
-                           '입금 ' . money($sum) . ' · ' . $g['name'] . ' (매출통계 입금완료)');
-                $made[] = $g['name'] . ' ' . money($sum) . '원';
-            }
-            $pdo->commit();
-            flash('입금 처리했습니다 — ' . implode(' / ', $made)
-                  . ($skipped ? ' · 건너뜀: ' . implode(', ', $skipped) : ''));
-            $back = $_GET;
-            redirect('?' . http_build_query($back));
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) { $pdo->rollBack(); }
-            if ($e instanceof RuntimeException) {
-                $err = $e->getMessage();
-            } else {
-                error_log('매출통계 입금 처리 실패: ' . $e->getMessage());
-                $err = '입금 처리하지 못했습니다. 입출금 내역에서 확인해 주세요.';
-            }
-        }
-    }
+    $err = quick_pay_run('매출통계', $canPay);   // 성공하면 알림을 남기고 같은 화면으로 돌아갑니다
 }
+
+$paidSql = qp_paid_sql();
+$dueSql  = qp_due_sql('t.grand_total', 'a.paid');   // 미수금 — 미수금 관리 화면과 같은 규칙
 
 // ================================================================ 통계
 if ($view === 'stats') {
@@ -172,9 +73,11 @@ if ($view === 'stats') {
                 COALESCE(SUM(t.zero_supply),0)    AS zero_supply,
                 COALESCE(SUM(t.taxable_supply),0) AS taxable_supply,
                 COALESCE(SUM(t.tax_total),0)      AS tax_total,
-                COALESCE(SUM(t.grand_total),0)    AS grand_total
+                COALESCE(SUM(t.grand_total),0)    AS grand_total,
+                COALESCE(SUM(' . $dueSql . '),0)  AS due
            FROM v_shipment_totals t
            JOIN shipments s ON s.id = t.shipment_id
+           LEFT JOIN (' . $paidSql . ') a ON a.shipment_id = s.id
            JOIN companies c ON c.id = t.company_id
           WHERE t.business_entity_id = ? AND t.voucher_date BETWEEN ? AND ?' . $fSql . '
           GROUP BY t.company_id
@@ -189,9 +92,11 @@ if ($view === 'stats') {
                 COALESCE(SUM(t.zero_supply),0)    AS zero_supply,
                 COALESCE(SUM(t.taxable_supply),0) AS taxable_supply,
                 COALESCE(SUM(t.tax_total),0)      AS tax_total,
-                COALESCE(SUM(t.grand_total),0)    AS grand_total
+                COALESCE(SUM(t.grand_total),0)    AS grand_total,
+                COALESCE(SUM(' . $dueSql . '),0)  AS due
            FROM v_shipment_totals t
            JOIN shipments s ON s.id = t.shipment_id
+           LEFT JOIN (' . $paidSql . ') a ON a.shipment_id = s.id
            JOIN companies c ON c.id = t.company_id
           WHERE t.business_entity_id = ? AND t.voucher_date BETWEEN ? AND ?' . $fSql . '
           GROUP BY ym ORDER BY ym');
@@ -203,13 +108,14 @@ if ($view === 'stats') {
     foreach ($rows as $r) { $maxV = max($maxV, (float)$r['grand_total']); }
 
     // 합계는 월별에서 셉니다 — 업체별은 상위 100곳만이라 전체가 아닙니다
-    $tot = ['zero' => 0, 'tax' => 0, 'vat' => 0, 'grand' => 0, 'cnt' => 0];
+    $tot = ['zero' => 0, 'tax' => 0, 'vat' => 0, 'grand' => 0, 'cnt' => 0, 'due' => 0];
     foreach ($byMonth as $r) {
         $tot['zero']  += $r['zero_supply'];
         $tot['tax']   += $r['taxable_supply'];
         $tot['vat']   += $r['tax_total'];
         $tot['grand'] += $r['grand_total'];
         $tot['cnt']   += $r['cnt'];
+        $tot['due']   += $r['due'];
     }
 }
 
@@ -222,29 +128,28 @@ if ($view === 'list') {
     if ($fCompany > 0) { $w[] = 's.company_id = ?'; $p[] = $fCompany; }
     $where = implode(' AND ', $w) . $fSql;
     $p = array_merge($p, $fp);
-    $paid = "SELECT pa.shipment_id, SUM(pa.amount) AS paid
-               FROM payment_allocations pa
-               JOIN financial_transactions f ON f.id = pa.transaction_id
-                AND f.status = 'CONFIRMED' AND f.txn_type = 'IN'
-              WHERE pa.shipment_id IS NOT NULL GROUP BY pa.shipment_id";
+    $dueRow = qp_due_sql('SUM(ch.total_amount)', 'MAX(a.paid)');
     // GROUP BY s.id — 거래처 · 운송사 이름은 MAX() 로 감쌉니다 (MySQL 8 ONLY_FULL_GROUP_BY)
     $base = "SELECT s.id, s.voucher_date, s.awb_no, s.trade_type, s.status, s.company_id,
                     MAX(c.name_ko) AS name_ko, MAX(c.company_code) AS company_code, MAX(ca.name) AS carrier,
                     COALESCE(SUM(ch.supply_amount), 0) AS supply,
                     COALESCE(SUM(ch.tax_amount), 0)    AS vat,
                     COALESCE(SUM(ch.total_amount), 0)  AS grand,
-                    COALESCE(MAX(a.paid), 0)           AS paid
+                    COALESCE(MAX(a.paid), 0)           AS paid,
+                    $dueRow AS due
                FROM shipments s
                JOIN companies c ON c.id = s.company_id
                LEFT JOIN carriers ca ON ca.id = s.carrier_id
                LEFT JOIN shipment_charges ch ON ch.shipment_id = s.id
-               LEFT JOIN ($paid) a ON a.shipment_id = s.id
+               LEFT JOIN ($paidSql) a ON a.shipment_id = s.id
               WHERE $where
               GROUP BY s.id";
-    $having = $fPay === 'unpaid' ? ' HAVING grand - paid > 0.001 AND MAX(s.status) <> \'CANCELLED\''
-            : ($fPay === 'paid' ? ' HAVING grand > 0 AND grand - paid <= 0.001' : '');
+    // 전환일 이전 전표는 미수가 아니라 입금처리된 것으로 봅니다 (due = 0)
+    $having = $fPay === 'unpaid' ? ' HAVING due > 0.001'
+            : ($fPay === 'paid' ? " HAVING grand > 0 AND due <= 0.001 AND MAX(s.status) <> 'CANCELLED'" : '');
 
-    $st = db()->prepare("SELECT COUNT(*) AS cnt, COALESCE(SUM(grand),0) AS grand, COALESCE(SUM(paid),0) AS paid
+    $st = db()->prepare("SELECT COUNT(*) AS cnt, COALESCE(SUM(grand),0) AS grand, COALESCE(SUM(paid),0) AS paid,
+                                COALESCE(SUM(due),0) AS due
                            FROM ($base$having) x");
     $st->execute($p);
     $sum = $st->fetch();
@@ -260,14 +165,7 @@ if ($view === 'list') {
         $st->execute([$fCompany]);
         $compName = (string)$st->fetchColumn();
     }
-    $accounts = [];
-    if ($canPay) {
-        $st = db()->prepare("SELECT id, bank_name, account_no FROM business_bank_accounts
-                              WHERE business_entity_id = ? AND is_active = 1 AND purpose IN ('IN','BOTH')
-                              ORDER BY sort_order, id");
-        $st->execute([$eid]);
-        $accounts = $st->fetchAll();
-    }
+    $accounts = $canPay ? qp_accounts($eid) : [];
 }
 
 /** 한 전표의 입금 상태 — 미수금 뷰(v_shipment_receivable)와 같은 규칙 */
@@ -414,6 +312,9 @@ layout_head('매출통계', 'sales_stats');
   <div class="kpi"><div class="lab">합계</div>
     <div class="val tnum"><a href="<?= h(ss_link(['from' => $from, 'to' => $to])) ?>"><?= money($tot['grand']) ?></a></div>
     <div class="sub tnum">전표 <?= money($tot['cnt']) ?> 건 · 누르면 전표 목록</div></div>
+  <div class="kpi"><div class="lab">미수금</div>
+    <div class="val tnum"><a href="<?= h(ss_link(['from' => $from, 'to' => $to, 'pay' => 'unpaid'])) ?>" style="color:var(--err-fg)"><?= money($tot['due']) ?></a></div>
+    <div class="sub">누르면 미입금 전표 · 입금 처리</div></div>
 </div>
 
 <div class="card">
@@ -423,7 +324,7 @@ layout_head('매출통계', 'sales_stats');
     <a class="btn sm<?= $tab==='month'?' pri':'' ?>"
        href="?<?= h(http_build_query(['p' => 'sales_stats', 'tab' => 'month', 'from' => $from, 'to' => $to] + $keep)) ?>">월별</a>
     <span style="margin-left:auto;font-weight:400;color:var(--ink3)">
-      <?= h($from) ?> ~ <?= h($to) ?><?= $keep ? ' · 조건 ' . count($keep) . '개 적용' : '' ?> · 금액을 누르면 그 전표 목록</span>
+      <?= h($from) ?> ~ <?= h($to) ?><?= $keep ? ' · 조건 ' . count($keep) . '개 적용' : '' ?> · 금액을 누르면 그 전표 목록, 미수금을 누르면 입금 처리</span>
   </div>
   <?php if (!$rows): ?>
     <div class="empty">이 기간에 전표가 없습니다.</div>
@@ -437,6 +338,7 @@ layout_head('매출통계', 'sales_stats');
       <th class="r" style="width:120px">과세</th>
       <th class="r" style="width:100px">VAT</th>
       <th class="r" style="width:130px">합계</th>
+      <th class="r" style="width:130px">미수금</th>
       <th style="width:230px">비중</th>
     </tr></thead>
     <tbody>
@@ -454,6 +356,8 @@ layout_head('매출통계', 'sales_stats');
         <td class="r tnum"><a href="<?= $lk ?>"><?= money($r['taxable_supply']) ?></a></td>
         <td class="r tnum"><?= money($r['tax_total']) ?></td>
         <td class="r tnum" style="font-weight:700"><a href="<?= $lk ?>"><?= money($r['grand_total']) ?></a></td>
+        <td class="r tnum"><?php if (abs((float)$r['due']) > 0.001): ?><a href="<?= h(ss_link($lq + ['pay' => 'unpaid'])) ?>"
+            title="미입금 전표 보기 · 입금 처리" style="color:var(--err-fg);font-weight:700"><?= money($r['due']) ?></a><?php else: ?><span style="color:var(--ink3)">0</span><?php endif; ?></td>
         <td><div class="barwrap">
           <div class="bar" style="width:<?= $maxV>0 ? round((float)$r['grand_total']/$maxV*160) : 0 ?>px"></div>
           <span class="tnum" style="font-size:11.5px;color:var(--ink3)">
@@ -506,7 +410,10 @@ layout_head('매출통계', 'sales_stats');
     <div class="val tnum"><?= money($sum['grand']) ?></div></div>
   <div class="kpi"><div class="lab">입금</div>
     <div class="val tnum"><?= money($sum['paid']) ?></div>
-    <div class="sub tnum">잔액 <?= money((float)$sum['grand'] - (float)$sum['paid']) ?></div></div>
+    <div class="sub">입출금 내역에 등록된 금액</div></div>
+  <div class="kpi"><div class="lab">미수금</div>
+    <div class="val tnum" style="color:var(--err-fg)"><?= money($sum['due']) ?></div>
+    <div class="sub"><?= $cutover !== null ? h($cutover) . ' 이후 전표 기준' : '매출 − 입금' ?></div></div>
 </div>
 
 <?php if ($cutover === null): ?>
@@ -544,7 +451,7 @@ layout_head('매출통계', 'sales_stats');
       <span id="paysum" class="tnum" style="font-size:12.5px;color:var(--ink2)"></span>
     </div>
     <div style="font-size:11.5px;color:var(--ink3);margin-top:6px">
-      <b>합계</b> 금액을 누르면 그 전표 하나만 고릅니다. 입금은 거래처마다 한 건으로 남고(입출금 내역),
+      <b>미수금</b> 금액을 누르면 그 전표를 바로 입금 처리합니다. 여러 건은 체크해서 한 번에 처리하세요. 입금은 거래처마다 한 건으로 남고(입출금 내역),
       미수금 · 거래처원장 · 청구서 수금액에 바로 반영됩니다. 잘못 넣었으면 입출금 내역에서 취소(역분개)하세요.</div>
   </div>
   <?php endif; ?>
@@ -559,13 +466,13 @@ layout_head('매출통계', 'sales_stats');
       <th>거래처</th><th style="width:110px">운송사</th><th class="c" style="width:50px">구분</th>
       <th class="r" style="width:110px">공급가액</th><th class="r" style="width:90px">VAT</th>
       <th class="r" style="width:120px">합계</th><th class="r" style="width:110px">입금</th>
-      <th class="r" style="width:110px">잔액</th><th class="c" style="width:84px">입금상태</th>
+      <th class="r" style="width:120px">미수금</th><th class="c" style="width:84px">입금상태</th>
       <th class="c" style="width:70px">옛 시스템</th>
     </tr></thead>
     <tbody>
     <?php foreach ($list as $r):
       $stt = ss_status($r, $cutover);
-      $bal = (float)$r['grand'] - (float)$r['paid'];
+      $bal = (float)$r['due'];
       $open = in_array($stt, ['UNPAID', 'PARTIAL'], true);
       [$bl, $bc] = pay_status_badge($stt); ?>
       <tr<?= $r['status']==='CANCELLED' ? ' style="opacity:.5"' : '' ?>>
@@ -580,13 +487,9 @@ layout_head('매출통계', 'sales_stats');
         <td class="c"><?= $r['trade_type'] === 'IMPORT' ? '수입' : '수출' ?></td>
         <td class="r tnum"><?= money($r['supply']) ?></td>
         <td class="r tnum"><?= money($r['vat']) ?></td>
-        <td class="r tnum" style="font-weight:700">
-          <?php if ($canPay && $open): ?>
-            <button type="button" class="btn sm pone" data-id="<?= (int)$r['id'] ?>" title="이 전표 입금완료"
-                    style="font-weight:700"><?= money($r['grand']) ?></button>
-          <?php else: ?><?= money($r['grand']) ?><?php endif; ?></td>
+        <td class="r tnum" style="font-weight:700"><?= money($r['grand']) ?></td>
         <td class="r tnum"><?= money($r['paid']) ?></td>
-        <td class="r tnum"<?= $open ? ' style="color:var(--err-fg)"' : '' ?>><?= money($bal) ?></td>
+        <td class="r tnum"><?= $canPay && $open ? qp_button($r, $bal) : money($bal) ?></td>
         <td class="c"><span class="badge <?= $bc ?>"><?= h($bl) ?></span></td>
         <td class="c"><?= $r['status'] === 'PAID' ? '<span class="badge b-ok">입금Y</span>' : '' ?></td>
       </tr>
@@ -635,17 +538,6 @@ layout_head('매출통계', 'sales_stats');
       refresh();
     });
   }
-  // 합계 금액을 누르면 그 전표만 골라서 입금 칸으로 올려 줍니다
-  document.querySelectorAll('.pone').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = b.getAttribute('data-id');
-      boxes().forEach(function (c) { c.checked = c.value === id; });
-      if (all) { all.checked = false; }
-      refresh();
-      form.scrollIntoView({behavior: 'smooth', block: 'start'});
-      btn.focus();
-    });
-  });
   form.addEventListener('submit', function (e) {
     var picked = boxes().filter(function (c) { return c.checked; });
     var total = picked.reduce(function (s, c) { return s + Number(c.getAttribute('data-bal')); }, 0);
@@ -658,6 +550,7 @@ layout_head('매출통계', 'sales_stats');
   refresh();
 })();
 </script>
+<?php quick_pay_dialog($accounts); ?>
 <?php endif; ?>
 
 <?php endif; ?>
