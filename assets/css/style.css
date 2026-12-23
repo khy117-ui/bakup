@@ -596,3 +596,22 @@ ul, ol { padding: 0; list-style: none; }
   .faq summary { padding: 16px 44px 16px 16px; }
   .faq p { padding: 0 16px 16px 16px; }
 }
+/* Customs steps */
+.route-gap { margin-top: 48px; }
+.cstep { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
+.cstep li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: var(--radius-sm); background: var(--tint); }
+.cstep li + li::before { content: ""; position: absolute; left: -12px; top: 50%; width: 12px; height: 2px; background: var(--line-2); }
+.cstep__n { width: 28px; height: 28px; border-radius: 999px; background: var(--blue); color: #fff; font-family: var(--font-en); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.cstep strong { font-size: 16px; font-weight: 900; color: var(--navy); }
+.cstep li > span:last-child { font-size: 13px; color: var(--muted); }
+.routes-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.routes-sub a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; }
+.routes-sub a:hover { border-color: var(--blue); color: var(--blue); }
+@media (max-width: 900px) {
+  .cstep { grid-template-columns: 1fr; gap: 8px; }
+  .cstep li { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 14px 16px; }
+  .cstep li + li::before { display: none; }
+  .cstep__n { margin: 0; }
+  .cstep li > span:last-child { flex-basis: 100%; padding-left: 38px; }
+  .route-gap { margin-top: 32px; }
+}
