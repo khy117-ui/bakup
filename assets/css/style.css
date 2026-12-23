@@ -615,3 +615,5 @@ ul, ol { padding: 0; list-style: none; }
   .cstep li > span:last-child { flex-basis: 100%; padding-left: 38px; }
   .route-gap { margin-top: 32px; }
 }
+.route-svcs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+@media (max-width: 900px) { .route-svcs--3 { grid-template-columns: 1fr; } }
