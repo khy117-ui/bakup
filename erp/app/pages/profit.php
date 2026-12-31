@@ -9,6 +9,18 @@ if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $to))   { $to   = date('Y-m-d'); }
 $tab = query('tab', 'month');
 if (!in_array($tab, ['month', 'company', 'voucher'], true)) { $tab = 'month'; }
 
+// 업체별 탭에서 업체를 누르면 그 업체의 전표를 한 건씩 봅니다
+$company = null;
+if ($tab === 'company' && (int)query('company', '0') > 0) {
+    $st = db()->prepare('SELECT id, name_ko FROM companies WHERE id = ?');
+    $st->execute([(int)query('company', '0')]);
+    $company = $st->fetch() ?: null;
+}
+$SORTS = ['new'  => ['최신순', 's.voucher_date DESC, s.id DESC'],
+          'low'  => ['이익 낮은순', 'p.profit ASC, s.voucher_date DESC, s.id DESC'],
+          'high' => ['이익 높은순', 'p.profit DESC, s.voucher_date DESC, s.id DESC']];
+$sort = array_key_exists(query('sort'), $SORTS) ? query('sort') : 'new';
+
 // 전표 단위 손익 — v_shipment_profit 이 매출·매입을 이미 묶어 놓았습니다
 $base = 'FROM v_shipment_profit p
           JOIN shipments s ON s.id = p.shipment_id
@@ -26,7 +38,7 @@ $st->execute([$eid, $from, $to]);
 $byMonth = $st->fetchAll();
 
 $st = db()->prepare(
-    'SELECT c.name_ko AS k, COUNT(*) AS cnt,
+    'SELECT p.company_id, c.name_ko AS k, COUNT(*) AS cnt,
             COALESCE(SUM(p.revenue),0) AS revenue,
             COALESCE(SUM(p.cost),0)    AS cost,
             COALESCE(SUM(p.profit),0)  AS profit ' . $base . '
@@ -52,6 +64,42 @@ foreach ($byMonth as $r) {
     $tot['profit']  += $r['profit'];
     $tot['cnt']     += $r['cnt'];
 }
+// 업체 상세 — 합계는 업체별 표의 그 줄과 같은 조건으로 셉니다 (상위 100곳 밖의 업체도 나오게 따로 계산)
+$detail = [];
+$buys   = [];      // 전표 id => 매입 내역
+$noCost = 0;
+$per    = 50;
+$page   = 1;
+if ($company) {
+    $args = [$eid, $from, $to, (int)$company['id']];
+    $st = db()->prepare(
+        'SELECT COUNT(*) AS cnt, COALESCE(SUM(p.revenue),0) AS revenue, COALESCE(SUM(p.cost),0) AS cost,
+                COALESCE(SUM(p.profit),0) AS profit,
+                COALESCE(SUM(CASE WHEN p.cost = 0 THEN 1 ELSE 0 END),0) AS no_cost ' . $base . ' AND p.company_id = ?');
+    $st->execute($args);
+    $tot    = $st->fetch();
+    $noCost = (int)$tot['no_cost'];
+    $page   = min(max(1, (int)query('page', '1')), max(1, (int)ceil((int)$tot['cnt'] / $per)));
+    $st = db()->prepare(
+        'SELECT s.id, s.awb_no, s.voucher_date, s.trade_type, s.dest_city, s.charge_weight, ca.code AS carrier,
+                p.revenue, p.cost, p.profit
+           FROM v_shipment_profit p
+           JOIN shipments s ON s.id = p.shipment_id
+           LEFT JOIN carriers ca ON ca.id = s.carrier_id
+          WHERE p.business_entity_id = ? AND p.voucher_date BETWEEN ? AND ?
+            AND s.deleted_at IS NULL AND p.company_id = ?
+          ORDER BY ' . $SORTS[$sort][1] . ' LIMIT ' . $per . ' OFFSET ' . (($page - 1) * $per));
+    $st->execute($args);
+    $detail = $st->fetchAll();
+    if ($detail) {
+        $ids = array_map('intval', array_column($detail, 'id'));
+        $st = db()->prepare('SELECT shipment_id, vendor_name, supply_amount FROM purchases
+                              WHERE deleted_at IS NULL AND shipment_id IN ('
+                            . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY id');
+        $st->execute($ids);
+        foreach ($st->fetchAll() as $b) { $buys[(int)$b['shipment_id']][] = $b; }
+    }
+}
 $rate = $tot['revenue'] > 0 ? $tot['profit'] / $tot['revenue'] * 100 : null;
 
 // 매입이 하나도 없으면 손익이 매출과 같아져 오해를 부릅니다. 그걸 알려줍니다
@@ -68,7 +116,7 @@ foreach ($rows as $r) {
 
 // 쇼핑몰 손익 — 쿠팡 · 스마트스토어 · 카페24 (상품 · 재고 · 순이익 과 같은 계산). 운송 전표와 따로 봅니다
 $shopPf = null;
-if (route_can_view('shop_products')) {
+if (!$company && route_can_view('shop_products')) {
     require_once APP_DIR . '/shop_biz.php';
     try {
         shop_biz_ensure_schema();
@@ -108,6 +156,10 @@ layout_head('손익관리', 'profit');
       <input type="date" id="from" name="from" value="<?= h($from) ?>"></div>
     <div class="fw w1"><label for="to">종료일</label>
       <input type="date" id="to" name="to" value="<?= h($to) ?>"></div>
+    <?php if ($company): ?>
+      <input type="hidden" name="company" value="<?= (int)$company['id'] ?>">
+      <input type="hidden" name="sort" value="<?= h($sort) ?>">
+    <?php endif; ?>
     <button class="btn">조회</button>
   </form>
 </div></div>
@@ -118,13 +170,77 @@ layout_head('손익관리', 'profit');
     <div class="sub tnum">전표 <?= money($tot['cnt']) ?> 건</div></div>
   <div class="kpi"><div class="lab">매입</div>
     <div class="val tnum" style="color:#eb6834"><?= money($tot['cost']) ?></div>
-    <div class="sub tnum">매입 <?= money($purCnt) ?> 건</div></div>
+    <div class="sub tnum"><?= $company ? '매입 없는 전표 ' . money($noCost) . ' 건' : '매입 ' . money($purCnt) . ' 건' ?></div></div>
   <div class="kpi"><div class="lab">이익</div>
     <div class="val tnum" style="color:<?= $tot['profit'] < 0 ? 'var(--err-fg)' : '#1baf7a' ?>">
       <?= money($tot['profit']) ?></div>
     <div class="sub tnum">이익률 <?= $rate === null ? '-' : number_format($rate, 1) . '%' ?></div></div>
 </div>
 
+<?php if ($company):
+    $canShip = route_can_view('shipment_form');
+    $dUrl = fn(string $so, int $pg): string => h('?' . http_build_query(['p' => 'profit', 'tab' => 'company',
+        'company' => (int)$company['id'], 'from' => $from, 'to' => $to, 'sort' => $so, 'page' => $pg]));
+?>
+<div class="card">
+  <div class="ch" style="flex-wrap:wrap;gap:6px"><?= h($company['name_ko']) ?>
+    <span style="font-weight:400;color:var(--ink3)">건별 손익 · <?= h($from) ?> ~ <?= h($to) ?></span>
+    <span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px">
+      <?php foreach ($SORTS as $sk => $sv): ?>
+        <a class="btn sm<?= $sort === $sk ? ' pri' : '' ?>" href="<?= $dUrl($sk, 1) ?>"><?= h($sv[0]) ?></a>
+      <?php endforeach; ?>
+      <a class="btn sm" href="?p=profit&amp;tab=company&amp;from=<?= h($from) ?>&amp;to=<?= h($to) ?>">업체 목록으로</a>
+    </span></div>
+  <?php if ($noCost > 0): ?>
+    <div class="cb" style="font-size:12px;color:var(--err-fg)">매입을 넣지 않은 전표가 <?= money($noCost) ?>건 있습니다. 그 전표는 매출이 그대로 이익으로 잡힙니다.</div>
+  <?php endif; ?>
+  <?php if (!$detail): ?>
+    <div class="empty">이 기간에 전표가 없습니다.</div>
+  <?php else: ?>
+  <table>
+    <thead><tr>
+      <th style="width:100px">전표일</th><th style="width:150px">AWB</th>
+      <th class="c" style="width:70px">운송사</th><th class="c" style="width:60px">구분</th>
+      <th style="width:120px">도착지</th><th class="r" style="width:75px">중량</th>
+      <th class="r" style="width:115px">매출</th><th class="r" style="width:115px">매입</th>
+      <th style="width:200px">매입 내역</th>
+      <th class="r" style="width:115px">이익</th><th class="r" style="width:80px">이익률</th>
+    </tr></thead>
+    <tbody>
+    <?php foreach ($detail as $r):
+      $rv = (float)$r['revenue']; $pr = (float)$r['profit'];
+      $pct = $rv > 0 ? $pr / $rv * 100 : null;
+      $list = $buys[(int)$r['id']] ?? [];
+    ?>
+      <tr>
+        <td class="tnum"><?= h($r['voucher_date']) ?></td>
+        <td class="tnum" style="font-weight:600"><?php if ($canShip): ?><a href="?p=shipment_form&amp;id=<?= (int)$r['id'] ?>"><?= h($r['awb_no']) ?></a><?php
+            else: ?><?= h($r['awb_no']) ?><?php endif; ?></td>
+        <td class="c"><?= h($r['carrier']) ?></td>
+        <td class="c"><?= $r['trade_type'] === 'IMPORT' ? '수입' : '수출' ?></td>
+        <td style="font-size:12px"><?= h($r['dest_city']) ?></td>
+        <td class="r tnum"><?= $r['charge_weight'] !== null ? h(rtrim(rtrim(number_format((float)$r['charge_weight'], 2), '0'), '.')) : '-' ?></td>
+        <td class="r tnum"><?= money($rv) ?></td>
+        <td class="r tnum"><?= money($r['cost']) ?></td>
+        <td style="font-size:12px;color:var(--ink2)"><?php if (!$list): ?><span class="badge b-err">매입 없음</span><?php endif; ?>
+          <?php foreach ($list as $b): ?><div><?= h($b['vendor_name']) ?> <span class="tnum"><?= money($b['supply_amount']) ?></span></div><?php endforeach; ?></td>
+        <td class="r tnum" style="font-weight:700;color:<?= $pr < 0 ? 'var(--err-fg)' : 'var(--ink)' ?>"><?= money($pr) ?></td>
+        <td class="r tnum" style="color:<?= $pct !== null && $pct < 10 ? 'var(--err-fg)' : 'var(--ink2)' ?>"><?= $pct === null ? '-' : number_format($pct, 1) . '%' ?></td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  <div class="pager">
+    <span>전체 <b class="tnum"><?= money($tot['cnt']) ?></b> 건 ·
+      <span class="tnum"><?= money(($page - 1) * $per + 1) ?>–<?= money(min($page * $per, (int)$tot['cnt'])) ?></span></span>
+    <div class="right">
+      <?php if ($page > 1): ?><a class="btn sm" href="<?= $dUrl($sort, $page - 1) ?>">이전</a><?php endif; ?>
+      <?php if ($page * $per < (int)$tot['cnt']): ?><a class="btn sm" href="<?= $dUrl($sort, $page + 1) ?>">다음</a><?php endif; ?>
+    </div>
+  </div>
+  <?php endif; ?>
+</div>
+<?php else: ?>
 <div class="card">
   <div class="ch">
     <?php $qs = '&amp;from=' . h($from) . '&amp;to=' . h($to); ?>
@@ -159,7 +275,8 @@ layout_head('손익관리', 'profit');
       $w = $maxAbs > 0 ? round(abs($pr) / $maxAbs * 150) : 0;
     ?>
       <tr>
-        <td style="font-weight:600"><?= h($r['k']) ?></td>
+        <td style="font-weight:600"><?php if ($tab === 'company'): ?><a href="?p=profit&amp;tab=company&amp;company=<?= (int)$r['company_id'] ?><?= $qs ?>" title="이 업체의 건별 손익 보기"><?= h($r['k']) ?></a><?php
+            else: ?><?= h($r['k']) ?><?php endif; ?></td>
         <?php if ($tab==='voucher'): ?>
           <td class="tnum"><?= h($r['voucher_date']) ?></td>
           <td><?= h($r['name_ko']) ?></td>
@@ -189,11 +306,13 @@ layout_head('손익관리', 'profit');
       <?php else: ?>
         막대는 이익 크기입니다. <span style="color:#1baf7a;font-weight:700">초록</span>은 이익,
         <span style="color:#eb6834;font-weight:700">주황</span>은 적자입니다.
+        <?= $tab === 'company' ? '업체 이름을 누르면 건별로 볼 수 있습니다.' : '' ?>
       <?php endif; ?>
     </span>
   </div>
   <?php endif; ?>
 </div>
+<?php endif; ?>
 <?php if ($shopPf && $shopPf['total']['sales'] > 0): $sp = $shopPf['total']; ?>
 <div class="card">
   <div class="ch">쇼핑몰 손익 (쿠팡 · 스마트스토어 · 카페24)
